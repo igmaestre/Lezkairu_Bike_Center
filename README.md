@@ -10,6 +10,9 @@ a través de un formulario de Google enlazado desde la propia web.
 ## Contenido
 
 - `index.html` — la web completa (bilingüe ES/EU, HTML + CSS + JS en un solo archivo).
+- `teaser.mp4` — vídeo teaser de cabecera (versión escritorio).
+- `teaser-mobile.mp4` — versión ligera del teaser para móvil.
+- `teaser-poster.jpg` — póster del vídeo (se muestra mientras carga).
 - `trazado-plano.jpg` — vista aérea con el anillo y las cuatro bajadas sobre el terreno real.
 - `trazado-aereo.jpg` — vista 3D de las bajadas con el perfil de desnivel.
 - `lbc_avatar_512.png` — favicon / icono de la marca.
