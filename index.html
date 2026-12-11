@@ -228,6 +228,12 @@
   #tecnica .card.open .tec-toggle .t-ver{display:none}
   #tecnica .card .tec-toggle .t-ocultar{display:none}
   #tecnica .card.open .tec-toggle .t-ocultar{display:inline}
+  .mobile-sign{display:none}
+  @media(max-width:720px){
+    .mobile-sign{display:flex;position:fixed;left:12px;right:12px;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:center;gap:9px;padding:15px 18px;border-radius:999px;background:var(--orange);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.08rem;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s ease,transform .3s ease}
+    .mobile-sign .ic{width:20px;height:20px}
+    .mobile-sign.hide{opacity:0;transform:translateY(130%);pointer-events:none}
+  }
 
   /* INSTAGRAM */
   .ig{background:linear-gradient(135deg,#feda75,#fa7e1e 35%,#d62976 70%,#962fbf);border-radius:20px;padding:34px;color:#fff;text-align:center}
@@ -581,7 +587,7 @@
     <div class="firma">
       <div class="pcount"><span><b id="count2">0</b> <span data-es>apoyos</span><span data-eu>babes</span></span><span><span data-es>meta</span><span data-eu>helburua</span> 1.000</span></div>
       <div class="progress"><i id="bar"></i></div>
-      <p style="margin:16px 0 4px;font-weight:600"><span data-es>Son 30 segundos: nombre, código postal y email. Cada apoyo nos acerca al Ayuntamiento.</span><span data-eu>30 segundo baino ez: izena, posta-kodea eta emaila. Babes bakoitzak Udalera hurbiltzen gaitu.</span></p>
+      <p style="margin:16px 0 4px;font-weight:600"><span data-es>Son 30 segundos: nombre, código postal y email. Y si quieres, déjanos tu idea para el Bike Center. Cada apoyo nos acerca al Ayuntamiento.</span><span data-eu>30 segundo baino ez: izena, posta-kodea eta emaila. Eta nahi baduzu, utzi zure ideia Bike Centerrerako. Babes bakoitzak Udalera hurbiltzen gaitu.</span></p>
       <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/viewform" target="_blank" rel="noopener" style="flex:1 1 auto"><span data-es>Firmar mi apoyo</span><span data-eu>Nire babesa sinatu</span></a>
         <a class="btn btn-outline" id="shareBtn" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> <span data-es>Compartir</span><span data-eu>Partekatu</span></a>
@@ -813,6 +819,11 @@
   </div>
 </footer>
 
+<a class="mobile-sign" id="mobileSign" href="https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/viewform" target="_blank" rel="noopener" aria-label="Firmar mi apoyo al proyecto">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  <span data-es>Firmar apoyo</span><span data-eu>Babesa sinatu</span>
+</a>
+
 <script>
   function setLang(l){
     document.documentElement.lang=l;
@@ -853,6 +864,20 @@
   /* Formulario de envío de logo de entidades. Cuando el formulario de Google esté listo,
      pega su enlace aquí (entre las comillas) y el botón pasará a abrirlo automáticamente.
      Mientras esté vacío, el botón envía el logo por email. */
+  /* Botón fijo "Firmar apoyo" en móvil: se oculta sobre la sección de firma y el pie */
+  (function(){
+    var bar=document.getElementById('mobileSign');
+    if(!bar||!('IntersectionObserver' in window))return;
+    var apoya=document.getElementById('apoya'),foot=document.querySelector('footer');
+    var st={a:false,f:false};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.target===apoya)st.a=e.isIntersecting;else st.f=e.isIntersecting;});
+      bar.classList.toggle('hide',st.a||st.f);
+    },{threshold:0.01});
+    if(apoya)io.observe(apoya);
+    if(foot)io.observe(foot);
+  })();
+
   /* Técnica: pinchar en una tarjeta muestra/oculta su foto */
   (function(){
     var cards=document.querySelectorAll('#tecnica .card');
