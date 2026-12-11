@@ -141,6 +141,12 @@
   .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
   .legend span{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;color:var(--ink)}
   .legend i{width:16px;height:5px;border-radius:3px;display:inline-block}
+  .zonas-links{display:flex;flex-wrap:wrap;gap:8px 9px;margin-top:16px;align-items:center}
+  .zonas-links .zl-title{font-weight:700;font-size:.82rem;color:var(--ink);margin-right:2px}
+  .zonas-links a{font-size:.83rem;font-weight:600;color:var(--forest);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:999px;background:#fff;transition:border-color .18s ease,color .18s ease,transform .18s ease}
+  .zonas-links a:hover{border-color:var(--orange);color:var(--orange-dark);transform:translateY(-1px)}
+  .zonas-links a .zl-ext{font-size:.72rem;opacity:.7}
+  .zonas-links .zl-plain{font-size:.83rem;color:var(--muted);padding:5px 4px}
   table.data{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   table.data th,table.data td{padding:11px 13px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
   table.data th{background:var(--forest);color:#fff;font-weight:700}
@@ -464,6 +470,16 @@
           </g>
         </svg>
         <p class="form-note"><span data-es>Mapa orientativo de las principales zonas MTB de Navarra. Lezkairu, en Pamplona, como campo de entrenamiento y puerta de entrada.</span><span data-eu>Nafarroako MTB gune nagusien mapa orientagarria. Lezkairu, Iruñean, entrenamendu-zelai eta sarrera gisa.</span></p>
+        <div class="zonas-links">
+          <span class="zl-title"><span data-es>Explora las zonas:</span><span data-eu>Ezagutu guneak:</span></span>
+          <a href="https://eremua.com" target="_blank" rel="noopener">Eremua <span class="zl-ext" aria-hidden="true">↗</span></a>
+          <a href="https://www.irrisarriland.com" target="_blank" rel="noopener">Irrisarri Land <span class="zl-ext" aria-hidden="true">↗</span></a>
+          <a href="https://bardenasreales.es" target="_blank" rel="noopener">Bardenas Reales <span class="zl-ext" aria-hidden="true">↗</span></a>
+          <span class="zl-plain">Basaburua</span>
+          <span class="zl-plain">Larra-Belagua</span>
+          <span class="zl-plain">Etxauri-Izkue</span>
+          <span class="zl-plain">Tierra Estella</span>
+        </div>
       </div>
       <div class="grid" style="grid-template-columns:1fr;gap:16px">
         <div class="card">
@@ -522,8 +538,8 @@
   <div class="wrap">
     <div class="sectionhead">
       <span class="eyebrow"><span data-es>Entidades que apoyan</span><span data-eu>Babesten duten erakundeak</span></span>
-      <h2><span data-es>Un proyecto del barrio, para el barrio</span><span data-eu>Auzoaren proiektua, auzoarentzat</span></h2>
-      <p class="lead"><span data-es>Clubes, escuelas, AMPAs y comercios que se suman. ¿Tu entidad quiere apoyar? Escríbenos.</span><span data-eu>Elkartzen diren klubak, eskolak, guraso-elkarteak eta dendak. Zure erakundeak lagundu nahi du? Idatzi.</span></p>
+      <h2><span data-es>Cada apoyo abre camino</span><span data-eu>Babes bakoitzak bidea irekitzen du</span></h2>
+      <p class="lead"><span data-es>Clubes, escuelas, AMPAs, comercios y marcas que se suman a un movimiento que crece. Cuantos más seamos, más fuerza tiene el proyecto ante el Ayuntamiento.</span><span data-eu>Klubak, eskolak, guraso-elkarteak, dendak eta markak, hazten ari den mugimendu batera batzen direnak. Zenbat eta gehiago izan, orduan eta indar handiagoa proiektuak Udalaren aurrean.</span></p>
     </div>
     <div class="logos">
       <div class="slot"><span data-es>Tu club aquí</span><span data-eu>Zure kluba hemen</span></div>
@@ -715,6 +731,9 @@
 
   // Apoyos: pon aquí el número real de respuestas del Google Form cuando quieras actualizarlo
   var GOAL=1000, BASE=0;
+  // Apoyos en vivo: pega entre las comillas el enlace CSV publicado de la pestaña "Público" del Sheet del formulario.
+  // Vacío = el contador se queda en el número fijo de BASE.
+  var COUNT_CSV_URL='';
   function render(){
     var c=BASE;
     document.getElementById('heroCount').textContent=c.toLocaleString('es-ES');
@@ -723,6 +742,16 @@
     document.getElementById('bar').style.width=(c>0?Math.max(2,pct):0)+'%';
   }
   render();
+  function fetchApoyos(){
+    if(!COUNT_CSV_URL)return;
+    fetch(COUNT_CSV_URL,{cache:'no-store'}).then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t){
+      var m=(t||'').replace(/[^0-9]+/g,' ').trim().split(' ')[0];
+      var n=parseInt(m,10);
+      if(!isNaN(n)){BASE=n;render();}
+    }).catch(function(){});
+  }
+  fetchApoyos();
+  setInterval(fetchApoyos,60000);
 
   var shareData={title:'Lezkairu Bike Center',text:'Apoya el circuito permanente de BTT para Lezkairu',url:location.href};
   document.getElementById('shareBtn').addEventListener('click',function(e){
