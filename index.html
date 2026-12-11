@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lezkairu Bike Center</title>
+<link rel="icon" type="image/png" href="lbc_avatar_512.png">
+<link rel="apple-touch-icon" href="lbc_avatar_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1f5c3d; --forest-dark:#143d28; --orange:#f2663c; --orange-dark:#d8512b;
+    --sand:#f6f1e7; --ink:#1c2420; --muted:#5c6b63; --line:#e3ddd0; --card:#ffffff;
+    --green:#3aa655; --blue:#2f7fd1; --red:#d64545; --black:#2b2b2b; --yellow:#e7b53c;
+    --maxw:1120px;
+    --font-display:'Barlow Condensed','Segoe UI Condensed',system-ui,sans-serif;
+    --font-body:'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.08;font-weight:800;letter-spacing:0;text-wrap:balance}
+  h2{font-size:clamp(1.9rem,4vw,2.9rem);color:var(--forest-dark);text-transform:uppercase}
+  h3{font-size:1.3rem;color:var(--forest-dark);text-transform:uppercase;letter-spacing:.01em}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease-out,transform .55s ease-out}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  p{color:var(--ink)}
+  a{color:var(--forest);text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:62ch}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--orange)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:16px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--forest-dark);font-size:1.2rem;text-decoration:none}
+  .brand .logo-mark{height:46px;width:auto;display:block}
+  .brand .footer-mark{height:48px;width:auto;display:block;flex:0 0 auto}
+  @media(max-width:480px){.brand .logo-mark{height:40px}}
+  .brand .dot{width:28px;height:28px;border-radius:8px;background:var(--forest);display:grid;place-items:center;color:#fff;font-size:1rem}
+  .nav nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+  .nav nav a{color:var(--ink);font-weight:600;font-size:.92rem}
+  .nav nav a:hover{color:var(--orange)}
+  .langtoggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .langtoggle button{border:0;background:transparent;padding:5px 11px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
+  .langtoggle button.active{background:var(--forest);color:#fff}
+  .nav .menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:1.5rem;cursor:pointer}
+  @media(max-width:860px){
+    .nav nav{display:none}
+    .nav nav.open{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--sand);padding:16px 20px;border-bottom:1px solid var(--line);gap:14px}
+    .nav .menu-btn{display:block}
+    .langtoggle{margin-left:auto}
+  }
+
+  /* HERO — cinematográfico cálido */
+  .hero{position:relative;color:#fff;overflow:hidden;min-height:92vh;display:flex;align-items:center;background:radial-gradient(120% 90% at 70% 10%,#2a7049 0%,#1f5c3d 45%,#0f3321 100%)}
+  .hero-bg{position:absolute;inset:0;z-index:1;overflow:hidden}
+  .hero .glow{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+  .hero .glow-a{width:60vw;max-width:680px;aspect-ratio:1;background:radial-gradient(circle,rgba(242,102,60,.75),transparent 65%);top:-14%;right:-8%;opacity:.55;animation:floatglow 9s ease-in-out infinite}
+  .hero .glow-b{width:56vw;max-width:620px;aspect-ratio:1;background:radial-gradient(circle,rgba(58,166,85,.7),transparent 65%);bottom:-18%;left:-12%;opacity:.4;animation:floatglow 12s ease-in-out infinite reverse}
+  .hero .hillsvg{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;z-index:2;opacity:.55}
+  .hero .grain{position:absolute;inset:0;z-index:3;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero .hero-overlay{position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,rgba(15,51,33,.15) 0%,rgba(10,36,23,.05) 38%,rgba(10,36,23,.6) 100%)}
+  .hero .wrap{position:relative;z-index:5;padding-top:96px;padding-bottom:104px}
+  .hero .slogan{font-size:clamp(1.2rem,2.7vw,1.7rem);font-weight:700;line-height:1.2;color:var(--orange);margin:6px 0 12px;letter-spacing:-.01em;max-width:34ch;text-shadow:0 1px 20px rgba(216,81,43,.3)}
+  .hero h1{font-size:clamp(2.5rem,7vw,4.8rem);color:#fff;max-width:16ch;text-transform:uppercase;line-height:.98;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#eaf4ee;margin-top:18px;max-width:50ch}
+  .hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;border:2px solid transparent;transition:transform .15s ease,background .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 30px -10px rgba(242,102,60,.6)}
+  .btn-primary:hover{background:var(--orange-dark);box-shadow:0 14px 34px -10px rgba(242,102,60,.7)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+  .btn-outline{background:#fff;color:var(--forest);border-color:var(--forest)}
+  .btn-outline:hover{background:var(--forest);color:#fff}
+  .hero .counterbar{margin-top:34px;display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hero .counterbar b{font-family:var(--font-display);font-size:2rem;color:#fff}
+  .hero .counterbar span{color:#eaf4ee;font-size:.9rem}
+  .scroll-ind{position:absolute;left:50%;bottom:26px;z-index:5;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.75);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  .scroll-ind .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.6);border-radius:12px;position:relative}
+  .scroll-ind .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:scrolldot 1.6s ease-in-out infinite}
+  @keyframes scrolldot{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}60%{opacity:1;transform:translate(-50%,10px)}100%{opacity:0;transform:translate(-50%,12px)}}
+  @keyframes floatglow{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-18px)}}
+  /* entrada cinética del hero */
+  .hero-rise{opacity:0;transform:translateY(26px)}
+  .hero.in .hero-rise{opacity:1;transform:none;transition:opacity .7s ease-out,transform .75s cubic-bezier(.2,.75,.2,1)}
+  .hero.in .hero-rise:nth-child(1){transition-delay:.05s}
+  .hero.in .hero-rise:nth-child(2){transition-delay:.15s}
+  .hero.in .hero-rise:nth-child(3){transition-delay:.27s}
+  .hero.in .hero-rise:nth-child(4){transition-delay:.4s}
+  .hero.in .hero-rise:nth-child(5){transition-delay:.52s}
+  .hero.in .hero-rise:nth-child(6){transition-delay:.64s}
+  /* revelado del trazado (scrollytelling) */
+  .draw-path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.4,.5,.2,1)}
+  .map-box.in .draw-path{stroke-dashoffset:0}
+  .map-box.in .draw-1{transition-delay:.1s}.map-box.in .draw-2{transition-delay:.45s}.map-box.in .draw-3{transition-delay:.8s}.map-box.in .draw-4{transition-delay:1.15s}.map-box.in .draw-5{transition-delay:1.5s}
+  @media(prefers-reduced-motion:reduce){
+    .hero-rise{opacity:1;transform:none}
+    .scroll-ind .mouse::after{animation:none}
+    .hero .glow{animation:none!important}
+    .draw-path{stroke-dashoffset:0!important;transition:none}
+  }
+
+  /* GENERIC */
+  .grid{display:grid;gap:22px}
+  .cards3{grid-template-columns:repeat(3,1fr)}
+  .cards4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.cards3,.cards4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(20,61,40,.45)}
+  .card .ico{font-size:1.7rem}
+  .card h3{margin:10px 0 6px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .card .pill{margin-top:12px}
+  .sectionhead{margin-bottom:34px}
+  .sectionhead h2{margin-top:6px}
+
+  /* MAP / TRAZADOS */
+  .map-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  @media(max-width:860px){.map-wrap{grid-template-columns:1fr}}
+  .map-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .trz-img{width:100%;height:auto;border-radius:12px;display:block}
+  .trz-media{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;margin-top:34px;align-items:start}
+  @media(max-width:860px){.trz-media{grid-template-columns:1fr}}
+  .trz-media figure{margin:0}
+  .trz-shot img{width:100%;height:auto;border-radius:16px;display:block;border:1px solid var(--line)}
+  .trz-media figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
+  .video-slot{position:relative;aspect-ratio:16/9;border-radius:16px;border:2px dashed var(--line);background:linear-gradient(135deg,#eef4ef,#e3ece4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px}
+  .video-slot .ic{width:54px;height:54px;color:var(--forest);opacity:.85}
+  .video-slot .vs-title{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--forest-dark);text-transform:uppercase;letter-spacing:.02em}
+  .video-slot .vs-sub{font-size:.82rem;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;color:var(--ink)}
+  .legend i{width:16px;height:5px;border-radius:3px;display:inline-block}
+  table.data{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  table.data th,table.data td{padding:11px 13px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
+  table.data th{background:var(--forest);color:#fff;font-weight:700}
+  table.data tr:last-child td{border-bottom:0}
+  table.data tr.total td{font-weight:800;background:#eef4ef}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff}
+
+  /* DATA strip */
+  .strip{background:var(--forest-dark);color:#fff}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  @media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,1fr)}}
+  .strip .n{font-family:var(--font-display);font-size:2.6rem;font-weight:800;color:var(--orange);line-height:1}
+  .strip .l{font-size:.86rem;color:#cfe0d5}
+
+  /* FORM */
+  .firma{background:linear-gradient(160deg,#fff,#f3efe4);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:640px;margin:0 auto}
+  .progress{height:16px;background:#e6e0d2;border-radius:999px;overflow:hidden;margin:16px 0 6px}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--forest));transition:width .6s ease}
+  .pcount{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-weight:600}
+  .field{margin-top:14px}
+  .field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
+  .field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+  .field.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.field.row{grid-template-columns:1fr}}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.84rem;color:var(--muted)}
+  .consent input{margin-top:4px}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:12px}
+  .ok-msg{display:none;background:#e7f5ec;border:1px solid #bfe4cd;color:#1d6b3b;padding:14px;border-radius:12px;margin-top:14px;font-weight:600}
+
+  /* SPONSORS */
+  .lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+  @media(max-width:560px){.lvl{grid-template-columns:1fr}}
+  .sponsor-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:18px}
+  @media(max-width:860px){.sponsor-scenes{grid-template-columns:1fr}}
+  .scene{margin:0}
+  .scene-svg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
+  .scene figcaption{font-size:.84rem;color:var(--muted);margin-top:10px}
+  .scene figcaption strong{color:var(--ink)}
+  .lvl .card{display:flex;flex-direction:column}
+  .lvl .tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--orange)}
+  .lvl .price{font-weight:800;color:var(--forest-dark);margin-top:4px}
+  .logos{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+  .logos .slot{flex:1 1 140px;min-height:70px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:.8rem;background:#fff}
+  .logo-cta{margin-top:26px;background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .logo-cta h3{font-size:1.25rem;margin-bottom:6px}
+  .logo-cta p{color:var(--muted);font-size:.95rem;max-width:52ch}
+  .logo-cta .btn{flex:0 0 auto}
+
+  /* INSTAGRAM */
+  .ig{background:linear-gradient(135deg,#feda75,#fa7e1e 35%,#d62976 70%,#962fbf);border-radius:20px;padding:34px;color:#fff;text-align:center}
+  .ig h2{color:#fff}
+  .ig .btn-primary{background:#fff;color:#c13584}
+
+  /* FOOTER */
+  footer{background:var(--forest-dark);color:#cfe0d5;padding:48px 0 30px}
+  footer a{color:#fff}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+  @media(max-width:860px){footer .cols{grid-template-columns:1fr}}
+  footer .fine{margin-top:30px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:.78rem;color:#9fb6a7}
+
+  /* ICONS */
+  .ic{width:1em;height:1em;display:inline-block;vertical-align:-.125em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card .ico{color:var(--forest);font-size:0;line-height:0}
+  .card .ico .ic{width:34px;height:34px}
+  .brand .dot .ic{width:18px;height:18px;color:#fff}
+  .btn .ic{width:19px;height:19px}
+  .contactlink{display:inline-flex;align-items:center;gap:7px}
+  .contactlink .ic{width:18px;height:18px;color:var(--forest)}
+
+  [data-eu]{display:none}
+  html[lang="eu"] [data-es]{display:none}
+  html[lang="eu"] [data-eu]{display:inline}
+  html[lang="eu"] [data-eu].block{display:block}
+  [data-es].block{display:block}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lezkairu Bike Center"><svg class="logo-mark" viewBox="0 0 760 220" height="46" role="img" aria-label="Lezkairu Bike Center"><g transform="translate(10,30)"><rect x="0" y="0" width="160" height="160" rx="34" fill="#f6f1e7"/><clipPath id="tlNav"><rect x="0" y="0" width="160" height="160" rx="34"/></clipPath><g clip-path="url(#tlNav)"><rect x="0" y="138" width="160" height="26" fill="#1f5c3d"/><g fill="#143d28"><path d="M8 140 L20 122 L36 140 Z"/><path d="M32 140 L48 114 L66 140 Z"/><path d="M60 140 L72 126 L86 140 Z"/><path d="M82 140 L98 118 L116 140 Z"/><path d="M110 140 L122 128 L136 140 Z"/><path d="M130 140 L144 120 L160 140 Z"/></g><path d="M12 78 C52 72 112 86 170 54" fill="none" stroke="#3aa655" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M12 90 C52 84 112 98 170 68" fill="none" stroke="#2f7fd1" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M12 102 C52 96 112 110 170 80" fill="none" stroke="#d64545" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 10"/><g transform="translate(14,24) scale(0.62)"><circle cx="58" cy="124" r="21" fill="none" stroke="#143d28" stroke-width="8"/><circle cx="142" cy="124" r="21" fill="none" stroke="#143d28" stroke-width="8"/><g stroke="#143d28" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M58 124 L98 128 L86 104 L122 106 L142 124"/><path d="M98 128 L122 106"/><path d="M122 106 L131 100"/></g><g stroke="#143d28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M98 128 L90 112 L84 100" stroke-width="7"/><path d="M104 129 L110 113 L84 100" stroke-width="7"/><path d="M84 100 L112 90" stroke-width="10"/><path d="M112 90 L126 100" stroke-width="7"/></g><circle cx="120" cy="80" r="10.5" fill="#143d28"/><path d="M112 74 L130 70 L127 79 Z" fill="#143d28"/></g></g></g><text x="470" y="122" text-anchor="middle" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" font-size="104" letter-spacing="1" fill="#143d28">LBC</text><rect x="290" y="146" width="360" height="30" rx="15" fill="none" stroke="#f2663c" stroke-width="2.2"/><text x="470" y="167" text-anchor="middle" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="20" letter-spacing="5.2" fill="#1f5c3d">LEZKAIRU BIKE CENTER</text></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menú"><svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <nav id="mainnav">
+      <a href="#proyecto"><span data-es>El proyecto</span><span data-eu>Proiektua</span></a>
+      <a href="#tecnica"><span data-es>Técnica</span><span data-eu>Teknika</span></a>
+      <a href="#trazado"><span data-es>El trazado</span><span data-eu>Ibilbidea</span></a>
+      <a href="#encaje"><span data-es>Navarra</span><span data-eu>Nafarroa</span></a>
+      <a href="#apoya"><span data-es>Apoya</span><span data-eu>Babestu</span></a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#contacto"><span data-es>Contacto</span><span data-eu>Kontaktua</span></a>
+      <div class="langtoggle">
+        <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+        <button id="btn-eu" onclick="setLang('eu')">EU</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <svg class="hillsvg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+      <path d="M0,420 C200,360 380,470 600,410 C820,350 1000,460 1200,400 L1200,600 L0,600 Z" fill="#0c2a1b"/>
+      <path d="M0,480 C250,430 450,520 700,470 C950,420 1050,500 1200,470 L1200,600 L0,600 Z" fill="#0a2417"/>
+      <path d="M120,470 l-10,-40 l-10,40 Z M160,480 l-12,-50 l-12,50 Z M1040,470 l-10,-42 l-10,42 Z M1080,482 l-11,-46 l-11,46 Z" fill="#0c2a1b"/>
+      <path d="M300,430 q120,-90 300,-70 q180,20 260,80" fill="none" stroke="#e7b53c" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M520,400 q40,40 20,110" fill="none" stroke="#3aa655" stroke-width="3" stroke-dasharray="2 6" opacity=".85"/>
+      <path d="M560,395 q60,50 40,130" fill="none" stroke="#2f7fd1" stroke-width="3" stroke-dasharray="2 6" opacity=".85"/>
+      <path d="M600,392 q30,60 60,120" fill="none" stroke="#d64545" stroke-width="3" stroke-dasharray="2 6" opacity=".85"/>
+    </svg>
+    <div class="grain"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow hero-rise">Pamplona · Lezkairu – Mendillorri</span>
+    <!-- ESLOGAN — fácil de cambiar: edita solo este bloque -->
+    <p class="slogan hero-rise" id="slogan">
+      <span data-es>En Navarra se rueda.<br>En Lezkairu Bike Center se aprende.</span>
+      <span data-eu>Nafarroan biribilkatzen da.<br>Lezkairu Bike Center-en ikasten da.</span>
+    </p>
+    <h1 class="hero-rise"><span data-es>Tu primera bajada empieza aquí.</span><span data-eu>Zure lehen jaitsiera hemen hasten da.</span></h1>
+    <p class="sub hero-rise">
+      <span data-es>Un bike park, un pump track y una escuela de MTB en la ladera del barrio: la puerta de entrada al mejor MTB de Navarra, para turismo, deporte y cantera.</span>
+      <span data-eu>Bike park bat, pump track bat eta MTB eskola bat auzoko aldapan: Nafarroako MTB onenaren sarrera, turismorako, kirolerako eta harrobirako.</span>
+    </p>
+    <div class="cta hero-rise">
+      <a href="#apoya" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> <span data-es>Apoya el proyecto</span><span data-eu>Babestu proiektua</span></a>
+      <a href="#sponsors" class="btn btn-ghost"><span data-es>Hazte sponsor</span><span data-eu>Sponsor izan</span></a>
+      <a href="https://www.canva.com/V/VAHdb0ur_A0" target="_blank" rel="noopener" class="btn btn-ghost btn-play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> <span data-es>Ver el teaser</span><span data-eu>Ikusi teaserra</span></a>
+    </div>
+    <div class="counterbar hero-rise">
+      <b id="heroCount">0</b>
+      <span data-es>apoyos · meta 1.000 · sé de los primeros</span><span data-eu>babes · helburua 1.000 · izan lehenengoetako bat</span>
+    </div>
+  </div>
+  <div class="scroll-ind" aria-hidden="true"><span class="mouse"></span><span data-es>scroll</span><span data-eu>behera</span></div>
+</section>
+
+<!-- PROYECTO -->
+<section id="proyecto">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow"><span data-es>El proyecto</span><span data-eu>Proiektua</span></span>
+      <h2><span data-es>Dos instalaciones, un centro para todas las edades</span><span data-eu>Bi instalazio, adin guztietarako zentroa</span></h2>
+      <p class="lead"><span data-es>Aprovechando la ladera entre Lezkairu y Mendillorri proponemos un centro permanente de BTT de bajo impacto y totalmente reversible.</span><span data-eu>Lezkairu eta Mendillorri arteko aldapa baliatuz, inpaktu txikiko eta guztiz itzulgarria den BTT zentro iraunkorra proposatzen dugu.</span></p>
+    </div>
+    <div class="grid cards3">
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></div>
+        <h3>Bike Park</h3>
+        <p><span data-es>Circuito tipo XC con un anillo perimetral y cuatro bajadas de dificultad creciente, en tierra, madera y piedra. 3,5 km de diversión para todos los niveles.</span><span data-eu>XC motako zirkuitua, ingurubide batekin eta zailtasun gorakorreko lau jaitsierarekin, lurrez, egurrez eta harriz. 3,5 km maila guztietarako.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Pump Track</h3>
+        <p><span data-es>Pista asfaltada con ondulaciones para bici, patín y monopatín, desde los 2 años. Poco mantenimiento y uso todo el año.</span><span data-eu>Asfaltatutako pista uhinekin bizikleta, patin eta monopatinentzat, 2 urtetik aurrera. Mantentze gutxi eta urte osoko erabilera.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
+        <h3><span data-es>Bajo impacto</span><span data-eu>Inpaktu txikia</span></h3>
+        <p><span data-es>Solo ocupa un 3,9% de la superficie disponible. Sin asfalto ni hormigón en el bike park: materiales naturales y reversibles.</span><span data-eu>Eskuragarri dagoen azaleraren %3,9 baino ez du hartzen. Asfaltorik eta hormigoirik gabe bike parkean: material natural eta itzulgarriak.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA STRIP -->
+<section class="strip" style="padding:40px 0">
+  <div class="wrap">
+    <div><div class="n">3,5 km</div><div class="l"><span data-es>de circuito</span><span data-eu>zirkuitu</span></div></div>
+    <div><div class="n">4</div><div class="l"><span data-es>senderos de bajada</span><span data-eu>jaitsiera-bidezidor</span></div></div>
+    <div><div class="n">4</div><div class="l"><span data-es>niveles · verde → negro</span><span data-eu>maila · berdea → beltza</span></div></div>
+    <div><div class="n">+ pump track</div><div class="l"><span data-es>bombeo y ritmo</span><span data-eu>ponpaketa eta erritmoa</span></div></div>
+  </div>
+</section>
+
+<!-- TECNICA -->
+<section id="tecnica">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow"><span data-es>Técnica MTB</span><span data-eu>MTB teknika</span></span>
+      <h2><span data-es>Un circuito para entrenar de verdad</span><span data-eu>Benetan entrenatzeko zirkuitua</span></h2>
+      <p class="lead"><span data-es>No es solo bajar: cada sendero y el pump track están pensados para trabajar una habilidad concreta y progresar con seguridad, del verde al negro.</span><span data-eu>Ez da jaistea bakarrik: bidezidor bakoitza eta pump track-a trebetasun zehatz bat lantzeko eta seguru progresatzeko pentsatuta daude, berdetik beltzera.</span></p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <span class="pill" style="background:#3aa655"><span data-es>Verde · L1</span><span data-eu>Berdea · L1</span></span>
+        <h3><span data-es>Trazada y frenada</span><span data-eu>Trazadura eta balaztatzea</span></h3>
+        <p><span data-es>La base: elegir la línea, mirar lejos y frenar en el punto justo. Donde empiezan los más pequeños y quien nunca ha bajado.</span><span data-eu>Oinarria: lerroa aukeratu, urrunera begiratu eta puntu egokian balaztatu. Txikienak eta inoiz jaitsi ez direnak hemen hasten dira.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c6 0 9-3 9-9 0-4 2-6 6-6"/><path d="M15 6h3V3"/><path d="M18 6l3-3"/></svg></div>
+        <span class="pill" style="background:#2f7fd1"><span data-es>Azul · L2</span><span data-eu>Urdina · L2</span></span>
+        <h3><span data-es>Curvas y peraltes</span><span data-eu>Bihurguneak eta peraltak</span></h3>
+        <p><span data-es>Apoyar la bici en el peralte, encadenar curvas y mantener la velocidad sin pedalear. El salto de nivel más divertido.</span><span data-eu>Bizikleta peraltean bermatu, bihurguneak kateatu eta abiadura mantendu pedalatu gabe. Mailaz igotzeko saltorik dibertigarriena.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+        <span class="pill" style="background:#d64545"><span data-es>Rojo · L3</span><span data-eu>Gorria · L3</span></span>
+        <h3><span data-es>Rock garden y raíces</span><span data-eu>Rock garden eta sustraiak</span></h3>
+        <p><span data-es>Terreno técnico: piedras, raíces y escalones. Se trabaja la tracción, el equilibrio y soltar los frenos cuando toca.</span><span data-eu>Lur teknikoa: harriak, sustraiak eta mailak. Trakzioa, oreka eta balaztak askatzen ikasten da.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <span class="pill" style="background:#2b2b2b"><span data-es>Negro · L4</span><span data-eu>Beltza · L4</span></span>
+        <h3><span data-es>Saltos y drops</span><span data-eu>Jauziak eta drop-ak</span></h3>
+        <p><span data-es>Vuelo, recepción y confianza en el aire, con progresión por tamaños. El sendero para los riders que ya dominan la bajada.</span><span data-eu>Hegaldia, harrera eta aireko konfiantza, tamainaz tamaina progresioarekin. Jaitsiera menderatzen dutenentzako bidezidorra.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5 0 2.5-5 5-5s2.5 10 5 10 2.5-5 5-5 2.5 5 5 5"/></svg></div>
+        <span class="pill" style="background:var(--orange)"><span data-es>Pump track</span><span data-eu>Pump track</span></span>
+        <h3><span data-es>Bombeo y ritmo</span><span data-eu>Ponpaketa eta erritmoa</span></h3>
+        <p><span data-es>Generar velocidad sin pedalear a base de bombeo. El mejor gimnasio para la técnica y la forma física, apto desde cero.</span><span data-eu>Abiadura sortu pedalatu gabe, ponpaketaren bidez. Teknika eta forma fisikorako gimnasiorik onena, zerotik egokia.</span></p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></div>
+        <span class="pill" style="background:var(--forest)"><span data-es>Anillo · escuela</span><span data-eu>Ingurubidea · eskola</span></span>
+        <h3><span data-es>Pedaleo y equilibrio</span><span data-eu>Pedalatzea eta oreka</span></h3>
+        <p><span data-es>El anillo perimetral enlaza todo y sirve de calentamiento y de aula para la escuela: posición, cambios y manejo antes de subir de nivel.</span><span data-eu>Ingurubideak dena lotzen du eta eskolarako berotze eta ikasgela da: posizioa, abiadurak eta trebetasuna maila igo aurretik.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAZADO -->
+<section id="trazado">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow"><span data-es>El trazado</span><span data-eu>Ibilbidea</span></span>
+      <h2><span data-es>Un anillo y cuatro senderos de bajada</span><span data-eu>Ingurubide bat eta lau jaitsiera-bidezidor</span></h2>
+    </div>
+    <div class="map-wrap">
+      <div class="map-box">
+        <img src="trazado-plano.jpg" alt="Vista aérea de la ladera Lezkairu-Mendillorri con el anillo perimetral (amarillo) y los cuatro senderos de bajada en color sobre el terreno real" loading="lazy" class="trz-img">
+        <div class="legend">
+          <span><i style="background:#e7b53c"></i><span data-es>Anillo (fácil)</span><span data-eu>Ingurubidea (erraza)</span></span>
+          <span><i style="background:#3aa655"></i>L1 · <span data-es>Fácil</span><span data-eu>Erraza</span></span>
+          <span><i style="background:#2f7fd1"></i>L2 · <span data-es>Medio</span><span data-eu>Ertaina</span></span>
+          <span><i style="background:#d64545"></i>L3 · <span data-es>Difícil</span><span data-eu>Zaila</span></span>
+          <span><i style="background:#2b2b2b"></i>L4 · Pro</span>
+        </div>
+        <p class="form-note"><span data-es>Trazado del anteproyecto sobre el terreno real (Google Earth): anillo perimetral y cuatro bajadas. El trazado definitivo se ajustará en el proyecto técnico.</span><span data-eu>Aurreproiektuaren ibilbidea benetako lurrean (Google Earth): ingurubidea eta lau jaitsiera. Behin betiko ibilbidea proiektu teknikoan doituko da.</span></p>
+      </div>
+      <div>
+        <table class="data">
+          <thead><tr><th><span data-es>Tramo</span><span data-eu>Tartea</span></th><th><span data-es>Nivel</span><span data-eu>Maila</span></th><th><span data-es>Long.</span><span data-eu>Luz.</span></th><th><span data-es>Desnivel</span><span data-eu>Desnibela</span></th></tr></thead>
+          <tbody>
+            <tr><td>Anillo + L0</td><td><span class="pill" style="background:#e7b53c"><span data-es>Fácil</span><span data-eu>Erraza</span></span></td><td>2.100 m</td><td>−81 m</td></tr>
+            <tr><td>L1</td><td><span class="pill" style="background:#3aa655"><span data-es>Fácil</span><span data-eu>Erraza</span></span></td><td>320 m</td><td>−41 m</td></tr>
+            <tr><td>L2</td><td><span class="pill" style="background:#2f7fd1"><span data-es>Medio</span><span data-eu>Ertaina</span></span></td><td>526 m</td><td>−71 m</td></tr>
+            <tr><td>L3</td><td><span class="pill" style="background:#d64545"><span data-es>Difícil</span><span data-eu>Zaila</span></span></td><td>272 m</td><td>−46 m</td></tr>
+            <tr><td>L4</td><td><span class="pill" style="background:#2b2b2b">Pro</span></td><td>343 m</td><td>−47 m</td></tr>
+            <tr class="total"><td colspan="2">Total</td><td>3.561 m</td><td>−286 m</td></tr>
+          </tbody>
+        </table>
+        <p class="form-note"><span data-es>Pump track previsto en la zona llana junto al frontón y el campo de fútbol (ubicación a confirmar).</span><span data-eu>Pump track-a frontoiaren eta futbol-zelaiaren ondoko zati launean aurreikusita (kokapena berrestekoa).</span></p>
+        <p class="form-note"><span data-es><strong>Circuito XC graduado por colores:</strong> el anillo y las bajadas sirven a familias, escuela y federados. Encadenados, forman una vuelta de competición (~3-3,5 km, +135-145 m) para Open Navarra.</span><span data-eu><strong>Koloreka mailakatutako XC zirkuitua:</strong> ingurubideak eta jaitsierek familia, eskola eta federatuentzat balio dute. Kateatuta, lehiaketa-bira bat osatzen dute Open Navarrarentzat.</span></p>
+      </div>
+    </div>
+
+    <div class="trz-media">
+      <figure class="trz-shot">
+        <img src="trazado-aereo.jpg" alt="Vista 3D de la ladera con las cuatro bajadas en color y su perfil de desnivel" loading="lazy">
+        <figcaption><span data-es>Perfil real de las bajadas sobre el relieve de la ladera (fuente: anteproyecto, Google Earth).</span><span data-eu>Jaitsieren benetako profila aldaparen erliebearen gainean (iturria: aurreproiektua, Google Earth).</span></figcaption>
+      </figure>
+      <figure class="trz-video">
+        <div class="video-slot" aria-label="Vídeo del trazado, próximamente">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span class="vs-title"><span data-es>Vídeo del trazado</span><span data-eu>Ibilbidearen bideoa</span></span>
+          <span class="vs-sub"><span data-es>Recorrido 3D en preparación · próximamente</span><span data-eu>3D ibilbidea prestatzen · laster</span></span>
+        </div>
+        <figcaption><span data-es>Un recorrido en vídeo del anillo y las cuatro bajadas, para verlo antes de rodarlo.</span><span data-eu>Ingurubidearen eta lau jaitsieren bideo-ibilbidea, errodatu aurretik ikusteko.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ENCAJE / NAVARRA -->
+<section id="encaje">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow"><span data-es>El encaje</span><span data-eu>Kokapena</span></span>
+      <h2><span data-es>Navarra se rueda. Falta dónde aprender.</span><span data-eu>Nafarroa biribilkatzen da. Non ikasi falta da.</span></h2>
+      <p class="lead"><span data-es>Navarra ya es un destino de MTB y enduro, con zonas por todo el territorio y un circuito de competición propio. Lo que no tiene es un centro urbano para entrenar la técnica de bajada y una escuela de iniciación. Esa es la pieza que falta, y la que ocupa Lezkairu.</span><span data-eu>Nafarroa dagoeneko MTB eta enduro helmuga da, lurralde osoan guneekin eta lehiaketa-zirkuitu propioarekin. Ez duena da jaitsiera-teknika entrenatzeko hiri-zentro bat eta hasierako eskola bat. Hori da falta den pieza, eta Lezkairuk betetzen duena.</span></p>
+    </div>
+    <div class="map-wrap">
+      <div class="map-box">
+        <svg viewBox="0 0 520 430" width="100%" role="img" aria-label="Mapa de las zonas MTB de Navarra con Lezkairu en el centro como campo de entrenamiento">
+          <rect width="520" height="430" rx="14" fill="#eaf1ea"/>
+          <path d="M120,55 L300,42 L420,95 L440,185 L380,300 L300,395 L215,350 L135,260 L88,160 Z" fill="#d7e6d7" stroke="#b7ccb7" stroke-width="2"/>
+          <!-- conexiones desde Lezkairu -->
+          <g stroke="#f2663c" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7">
+            <line x1="250" y1="212" x2="150" y2="100"/>
+            <line x1="250" y1="212" x2="245" y2="98"/>
+            <line x1="250" y1="212" x2="305" y2="150"/>
+            <line x1="250" y1="212" x2="400" y2="120"/>
+            <line x1="250" y1="212" x2="188" y2="222"/>
+            <line x1="250" y1="212" x2="258" y2="178"/>
+            <line x1="250" y1="212" x2="330" y2="320"/>
+            <line x1="250" y1="212" x2="178" y2="305"/>
+          </g>
+          <!-- zonas -->
+          <g font-size="11" fill="#2b3a2f" font-weight="600">
+            <circle cx="150" cy="100" r="5" fill="#2f7fd1"/><text x="122" y="90">Irrisarri / Bidasoa</text>
+            <circle cx="245" cy="98" r="5" fill="#2f7fd1"/><text x="255" y="92">Basaburua</text>
+            <circle cx="305" cy="150" r="5" fill="#2f7fd1"/><text x="315" y="146">Eremua</text>
+            <circle cx="400" cy="120" r="5" fill="#2f7fd1"/><text x="352" y="112">Larra-Belagua</text>
+            <circle cx="258" cy="178" r="5" fill="#2f7fd1"/><text x="266" y="174">Ezkaba</text>
+            <circle cx="188" cy="222" r="5" fill="#2f7fd1"/><text x="96" y="226">Etxauri-Izkue</text>
+            <circle cx="330" cy="320" r="5" fill="#2f7fd1"/><text x="340" y="324">Bardenas</text>
+            <circle cx="178" cy="305" r="5" fill="#2f7fd1"/><text x="98" y="309">T. Estella</text>
+          </g>
+          <!-- Lezkairu centro -->
+          <g>
+            <circle cx="250" cy="212" r="13" fill="#f2663c" opacity=".2"/>
+            <path d="M250,200 l3.4,7 l7.6,.6 l-5.8,5 l1.8,7.4 l-7-4 l-7,4 l1.8,-7.4 l-5.8,-5 l7.6,-.6 Z" fill="#f2663c"/>
+            <text x="250" y="238" text-anchor="middle" font-size="12.5" font-weight="800" fill="#d8512b">Lezkairu</text>
+          </g>
+        </svg>
+        <p class="form-note"><span data-es>Mapa orientativo de las principales zonas MTB de Navarra. Lezkairu, en Pamplona, como campo de entrenamiento y puerta de entrada.</span><span data-eu>Nafarroako MTB gune nagusien mapa orientagarria. Lezkairu, Iruñean, entrenamendu-zelai eta sarrera gisa.</span></p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr;gap:16px">
+        <div class="card">
+          <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+          <h3><span data-es>Turismo</span><span data-eu>Turismoa</span></h3>
+          <p><span data-es>Pamplona es el escaparate y la puerta de entrada al MTB de Navarra: el visitante entrena técnica aquí y sale a rodar el Pirineo, Irrisarri o las Bardenas.</span><span data-eu>Iruñea Nafarroako MTBaren erakusleihoa eta sarrera da: bisitariak hemen entrenatzen du eta Pirinioetara ateratzen da.</span></p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+          <h3><span data-es>Deporte</span><span data-eu>Kirola</span></h3>
+          <p><span data-es>El enduro navarro ya tiene circuito y comunidad; falta dónde entrenar la bajada de forma segura. Además, encadenando el anillo y las bajadas, Lezkairu puede ser sede de XCO de Open Navarra y de short track urbano (XCC).</span><span data-eu>Nafarroako enduroak zirkuitua eta komunitatea ditu jada; jaitsiera entrenatzeko lekua falta da. Gainera, ingurubidea eta jaitsierak kateatuz, Lezkairu Open Navarra XCO eta hiriko short track (XCC) egoitza izan daiteke.</span></p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <h3><span data-es>Escuela MTB</span><span data-eu>MTB eskola</span></h3>
+          <p><span data-es>Iniciación, tecnificación y técnica de bajada para niños, familias y clubes. Cursos, campus y cantera: lo que convierte la instalación en comunidad.</span><span data-eu>Hastapena, teknifikazioa eta jaitsiera-teknika haur, familia eta klubentzat. Ikastaroak eta harrobia: instalazioa komunitate bihurtzen duena.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP CICLOTURISMO -->
+<section class="strip" style="padding:40px 0">
+  <div class="wrap">
+    <div><div class="n">44.000 M€</div><div class="l"><span data-es>mueve el cicloturismo en Europa</span><span data-eu>zikloturismoak Europan</span></div></div>
+    <div><div class="n">+30</div><div class="l"><span data-es>zonas MTB en Navarra</span><span data-eu>MTB gune Nafarroan</span></div></div>
+    <div><div class="n">2020</div><div class="l"><span data-es>plan foral de cicloturismo</span><span data-eu>zikloturismo foru-plana</span></div></div>
+    <div><div class="n">365</div><div class="l"><span data-es>días al año, en la ciudad</span><span data-eu>egun urtean, hirian</span></div></div>
+  </div>
+</section>
+
+<!-- APOYA -->
+<section id="apoya" style="background:#eef4ef">
+  <div class="wrap">
+    <div class="sectionhead" style="text-align:center">
+      <span class="eyebrow"><span data-es>Apoya el proyecto</span><span data-eu>Babestu proiektua</span></span>
+      <h2><span data-es>Suma tu apoyo</span><span data-eu>Gehitu zure babesa</span></h2>
+      <p class="lead" style="margin:10px auto 0"><span data-es>Cada firma cuenta. Con tu apoyo llevaremos el proyecto al Ayuntamiento con la fuerza del barrio detrás.</span><span data-eu>Sinadura bakoitzak balio du. Zure babesarekin, auzoaren indarra atzean duela eramango dugu proiektua Udalera.</span></p>
+    </div>
+    <div class="firma">
+      <div class="pcount"><span><b id="count2">0</b> <span data-es>apoyos</span><span data-eu>babes</span></span><span><span data-es>meta</span><span data-eu>helburua</span> 1.000</span></div>
+      <div class="progress"><i id="bar"></i></div>
+      <p style="margin:16px 0 4px;font-weight:600"><span data-es>Son 30 segundos: nombre, código postal y email. Cada apoyo nos acerca al Ayuntamiento.</span><span data-eu>30 segundo baino ez: izena, posta-kodea eta emaila. Babes bakoitzak Udalera hurbiltzen gaitu.</span></p>
+      <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/viewform" target="_blank" rel="noopener" style="flex:1 1 auto"><span data-es>Firmar mi apoyo</span><span data-eu>Nire babesa sinatu</span></a>
+        <a class="btn btn-outline" id="shareBtn" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> <span data-es>Compartir</span><span data-eu>Partekatu</span></a>
+      </div>
+      <p class="form-note"><span data-es>El formulario se abre en una página segura de Google. Tus datos se usan solo para esta campaña y no se ceden a terceros.</span><span data-eu>Formularioa Google-ren orri seguru batean irekitzen da. Zure datuak kanpaina honetarako soilik erabiltzen dira eta ez zaizkie hirugarrenei lagatzen.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ENTIDADES -->
+<section id="entidades">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow"><span data-es>Entidades que apoyan</span><span data-eu>Babesten duten erakundeak</span></span>
+      <h2><span data-es>Un proyecto del barrio, para el barrio</span><span data-eu>Auzoaren proiektua, auzoarentzat</span></h2>
+      <p class="lead"><span data-es>Clubes, escuelas, AMPAs y comercios que se suman. ¿Tu entidad quiere apoyar? Escríbenos.</span><span data-eu>Elkartzen diren klubak, eskolak, guraso-elkarteak eta dendak. Zure erakundeak lagundu nahi du? Idatzi.</span></p>
+    </div>
+    <div class="logos">
+      <div class="slot"><span data-es>Tu club aquí</span><span data-eu>Zure kluba hemen</span></div>
+      <div class="slot"><span data-es>Tu escuela aquí</span><span data-eu>Zure eskola hemen</span></div>
+      <div class="slot">AMPA</div>
+      <div class="slot"><span data-es>Tu comercio aquí</span><span data-eu>Zure denda hemen</span></div>
+      <div class="slot">+</div>
+    </div>
+    <div class="logo-cta">
+      <div>
+        <h3><span data-es>¿Quieres apoyar la iniciativa? ¡Envíanos tu logo!</span><span data-eu>Ekimena babestu nahi duzu? Bidali zure logoa!</span></h3>
+        <p><span data-es>Clubes, escuelas, AMPAs y comercios: mándanos el logo de tu entidad y lo sumamos a este muro de apoyos. Lo revisamos y lo publicamos en un momento.</span><span data-eu>Klubak, eskolak, guraso-elkarteak eta dendak: bidali zure erakundearen logoa eta babesen horma honetara gehituko dugu. Berrikusi eta berehala argitaratuko dugu.</span></p>
+      </div>
+      <a class="btn btn-primary" href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> <span data-es>Enviar nuestro logo</span><span data-eu>Gure logoa bidali</span></a>
+    </div>
+    <p class="form-note" style="margin-top:14px"><span data-es>Los logos se publican tras una revisión rápida del equipo, para que el muro refleje apoyos reales.</span><span data-eu>Logoak taldearen berrikuspen azkar baten ondoren argitaratzen dira, hormak benetako babesak islatu ditzan.</span></p>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors" style="background:#eef4ef">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow">Sponsors</span>
+      <h2><span data-es>Patrocina el proyecto y da nombre a una bajada, un salto o una curva</span><span data-eu>Babestu proiektua eta jarri izena jaitsiera, jauzi edo bihurgune bati</span></h2>
+      <p class="lead"><span data-es>Como en una Copa del Mundo de XCO o de descenso, tu marca puede estar en el circuito: dando nombre a un sendero, a un salto o a una curva, con cartel sobre el terreno y presencia en la web y en Instagram. Así se vería tu marca donde hoy ponemos «Tu marca aquí»:</span><span data-eu>XCO edo jaitsierako Munduko Kopa batean bezala, zure marka zirkuituan egon daiteke: bidezidor, jauzi edo bihurgune bati izena emanez, lurrean kartelarekin eta webean eta Instagramen presentziarekin. Horrela ikusiko litzateke zure marka gaur «Zure marka hemen» jartzen dugun tokian:</span></p>
+    </div>
+
+    <div class="sponsor-scenes">
+      <figure class="scene">
+        <svg viewBox="0 0 400 280" class="scene-svg" role="img" aria-label="Bajada con pancartas Tu marca aquí">
+          <defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ea"/><stop offset="1" stop-color="#eef4ef"/></linearGradient></defs>
+          <rect width="400" height="280" fill="url(#sk1)"/>
+          <path d="M0 108 Q120 66 260 98 T400 92 L400 280 L0 280 Z" fill="#294b32"/>
+          <path d="M0 150 Q150 112 400 138 L400 280 L0 280 Z" fill="#3f6b48"/>
+          <path d="M0 196 Q170 176 400 244 L400 280 L0 280 Z" fill="#7c9a64"/>
+          <path d="M30 206 Q180 200 372 250" fill="none" stroke="#9c6a3c" stroke-width="24" stroke-linecap="round"/>
+          <path d="M30 206 Q180 200 372 250" fill="none" stroke="#c49563" stroke-width="12" stroke-linecap="round"/>
+          <g><rect x="18" y="112" width="128" height="42" rx="5" fill="#fff" stroke="#f2663c" stroke-width="3"/>
+          <text data-es x="82" y="139" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="18" fill="#d8512b">TU MARCA AQUÍ</text>
+          <text data-eu x="82" y="139" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="18" fill="#d8512b">ZURE MARKA</text>
+          <rect x="30" y="154" width="4" height="40" fill="#8a948b"/><rect x="130" y="154" width="4" height="40" fill="#8a948b"/></g>
+          <g><rect x="284" y="150" width="100" height="34" rx="5" fill="#1f5c3d" stroke="#fff" stroke-width="2"/>
+          <text x="334" y="173" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="14" fill="#f6f1e7">TU MARCA</text>
+          <rect x="292" y="184" width="4" height="30" fill="#8a948b"/><rect x="372" y="184" width="4" height="30" fill="#8a948b"/></g>
+          <ellipse cx="150" cy="214" rx="30" ry="11" fill="#fff" opacity=".4"/>
+          <g transform="translate(118,156) scale(0.95)" stroke="#17201b" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="46" r="12"/><circle cx="60" cy="46" r="12"/>
+            <path d="M14 46 L35 46 L50 28 L60 46"/><path d="M35 46 L41 26"/><path d="M50 28 L54 16"/>
+            <path d="M41 26 L37 12"/><path d="M37 12 L52 18"/><path d="M41 26 L35 42"/>
+            <circle cx="35" cy="8" r="5.5" fill="#17201b"/></g>
+        </svg>
+        <figcaption><span data-es><strong>Curva / Bajada «Tu marca»</strong> — tu nombre en una de las cuatro bajadas.</span><span data-eu><strong>«Zure marka» bihurgunea / jaitsiera</strong> — zure izena lau jaitsieretako batean.</span></figcaption>
+      </figure>
+
+      <figure class="scene">
+        <svg viewBox="0 0 400 280" class="scene-svg" role="img" aria-label="Salto bajo arco Tu marca aquí">
+          <defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6ea"/><stop offset="1" stop-color="#eef4ef"/></linearGradient></defs>
+          <rect width="400" height="280" fill="url(#sk2)"/>
+          <ellipse cx="90" cy="60" rx="38" ry="16" fill="#fff" opacity=".7"/><ellipse cx="300" cy="46" rx="46" ry="18" fill="#fff" opacity=".65"/>
+          <path d="M0 150 Q200 120 400 150 L400 280 L0 280 Z" fill="#3f6b48"/>
+          <path d="M0 210 Q200 190 400 215 L400 280 L0 280 Z" fill="#7c9a64"/>
+          <!-- arco -->
+          <rect x="44" y="96" width="12" height="150" fill="#2b2b2b"/><rect x="344" y="96" width="12" height="150" fill="#2b2b2b"/>
+          <rect x="40" y="78" width="320" height="34" rx="6" fill="#f2663c"/>
+          <text data-es x="200" y="102" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="#fff">TU MARCA AQUÍ</text>
+          <text data-eu x="200" y="102" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="#fff">ZURE MARKA HEMEN</text>
+          <!-- kicker + landing -->
+          <path d="M70 232 Q120 222 150 196 L150 232 Z" fill="#9c6a3c"/>
+          <path d="M250 206 Q300 214 340 236 L250 236 Z" fill="#9c6a3c"/>
+          <ellipse cx="150" cy="196" rx="20" ry="7" fill="#fff" opacity=".4"/>
+          <!-- rider airborne -->
+          <g transform="translate(175,150) rotate(-8) scale(0.92)" stroke="#17201b" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="46" r="12"/><circle cx="60" cy="46" r="12"/>
+            <path d="M14 46 L35 46 L50 28 L60 46"/><path d="M35 46 L41 26"/><path d="M50 28 L54 16"/>
+            <path d="M41 26 L37 12"/><path d="M37 12 L52 18"/><path d="M41 26 L35 42"/>
+            <circle cx="35" cy="8" r="5.5" fill="#17201b"/></g>
+        </svg>
+        <figcaption><span data-es><strong>Salto «Tu marca»</strong> — arco y módulo con el nombre de tu empresa.</span><span data-eu><strong>«Zure marka» jauzia</strong> — arkua eta modulua zure enpresaren izenarekin.</span></figcaption>
+      </figure>
+
+      <figure class="scene">
+        <svg viewBox="0 0 400 280" class="scene-svg" role="img" aria-label="Curva peraltada con banderolas Tu marca aquí">
+          <defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ea"/><stop offset="1" stop-color="#eef4ef"/></linearGradient></defs>
+          <rect width="400" height="280" fill="url(#sk3)"/>
+          <path d="M0 96 Q130 58 270 92 T400 86 L400 280 L0 280 Z" fill="#294b32"/>
+          <path d="M0 150 Q160 118 400 146 L400 280 L0 280 Z" fill="#3f6b48"/>
+          <!-- berm peraltado -->
+          <path d="M20 250 Q150 250 250 180 Q320 128 390 150 L390 280 L20 280 Z" fill="#8a5a30"/>
+          <path d="M60 250 Q170 250 255 192 Q320 146 388 166" fill="none" stroke="#c49563" stroke-width="14" stroke-linecap="round"/>
+          <path d="M60 250 Q170 250 255 192 Q320 146 388 166" fill="none" stroke="#a9763f" stroke-width="26" stroke-linecap="round" opacity=".35"/>
+          <!-- banderolas -->
+          <g><rect x="38" y="110" width="10" height="96" fill="#8a948b"/><path d="M48 112 L120 118 L112 140 L48 134 Z" fill="#f2663c"/>
+          <text data-es x="80" y="131" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="13" fill="#fff">TU MARCA</text>
+          <text data-eu x="80" y="131" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="13" fill="#fff">ZURE MARKA</text></g>
+          <g><rect x="300" y="86" width="10" height="92" fill="#8a948b"/><path d="M310 90 L382 96 L374 118 L310 112 Z" fill="#1f5c3d"/>
+          <text x="342" y="109" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="13" fill="#f6f1e7">TU MARCA</text></g>
+          <ellipse cx="180" cy="224" rx="30" ry="11" fill="#fff" opacity=".38"/>
+          <!-- rider leaning -->
+          <g transform="translate(150,170) rotate(12) scale(0.92)" stroke="#17201b" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="46" r="12"/><circle cx="60" cy="46" r="12"/>
+            <path d="M14 46 L35 46 L50 28 L60 46"/><path d="M35 46 L41 26"/><path d="M50 28 L54 16"/>
+            <path d="M41 26 L37 12"/><path d="M37 12 L52 18"/><path d="M41 26 L35 42"/>
+            <circle cx="35" cy="8" r="5.5" fill="#17201b"/></g>
+        </svg>
+        <figcaption><span data-es><strong>Curva «Tu marca»</strong> — banderolas y peralte con tu identidad.</span><span data-eu><strong>«Zure marka» bihurgunea</strong> — banderolak eta peralta zure nortasunarekin.</span></figcaption>
+      </figure>
+    </div>
+    <p class="form-note" style="margin-bottom:26px"><span data-es>Ilustraciones de ejemplo: muestran dónde iría la marca del patrocinador. No son fotografías reales del circuito.</span><span data-eu>Adibidezko ilustrazioak: babeslearen marka non joango litzatekeen erakusten dute. Ez dira zirkuituaren benetako argazkiak.</span></p>
+
+    <div class="lvl">
+      <div class="card"><span class="tag"><span data-es>Título</span><span data-eu>Titulua</span></span><div class="price"><span data-es>A convenir</span><span data-eu>Adostekoa</span></div><p><span data-es>Da nombre al centro o al anillo. Máxima visibilidad en circuito, web, Instagram y prensa.</span><span data-eu>Zentroari edo ingurubideari izena. Ikusgarritasun handiena.</span></p></div>
+      <div class="card"><span class="tag"><span data-es>Bajada</span><span data-eu>Jaitsiera</span></span><div class="price">L1 · L2 · L3 · L4</div><p><span data-es>Da nombre a uno de los cuatro senderos. Cartel en la salida de la bajada + logo en web e Instagram.</span><span data-eu>Lau bidezidorretako bati izena. Kartela jaitsieraren irteeran + logoa webean eta Instagramen.</span></p></div>
+      <div class="card"><span class="tag"><span data-es>Salto</span><span data-eu>Jauzia</span></span><div class="price"><span data-es>Módulo</span><span data-eu>Modulua</span></div><p><span data-es>Pon tu marca en un salto, drop o módulo del circuito. Placa sobre el terreno + mención en web.</span><span data-eu>Jarri zure marka jauzi, drop edo modulu batean. Plaka lurrean + aipamena webean.</span></p></div>
+      <div class="card"><span class="tag"><span data-es>Curva</span><span data-eu>Bihurgunea</span></span><div class="price"><span data-es>Peralte</span><span data-eu>Peralta</span></div><p><span data-es>Apadrina una curva o peralte señalado. Banderola en la curva + logo en web.</span><span data-eu>Babestu seinaleztatutako bihurgune edo peralta bat. Banderola bihurgunean + logoa webean.</span></p></div>
+      <div class="card"><span class="tag"><span data-es>Colaborador</span><span data-eu>Laguntzailea</span></span><div class="price"><span data-es>Libre / especie</span><span data-eu>Librea / espezietan</span></div><p><span data-es>Aporte en material, obra u horas. Logo en el muro de colaboradores.</span><span data-eu>Material, obra edo orduekin. Logoa laguntzaileen horman.</span></p></div>
+    </div>
+    <div style="text-align:center;margin-top:28px"><a href="#contacto" class="btn btn-primary"><span data-es>Quiero ser sponsor</span><span data-eu>Sponsor izan nahi dut</span></a></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="novedades">
+  <div class="wrap">
+    <div class="ig">
+      <span class="eyebrow" style="color:#fff">Instagram</span>
+      <h2><span data-es>Síguenos y comparte</span><span data-eu>Jarraitu eta partekatu</span></h2>
+      <p style="max-width:50ch;margin:10px auto 0;color:#fff;opacity:.95"><span data-es>Avances, fotos del uso actual de la ladera y novedades del proyecto. Cada vez que compartes, el proyecto crece.</span><span data-eu>Aurrerapenak, aldaparen gaur egungo erabileraren argazkiak eta proiektuaren berriak. Partekatzen duzun bakoitzean, proiektua hazten da.</span></p>
+      <div style="margin-top:22px"><a href="https://www.instagram.com/lezkairubikecenter/" target="_blank" rel="noopener" class="btn btn-primary" id="igLink"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @lezkairubikecenter</a></div>
+      <p style="margin-top:14px;font-size:.78rem;color:#fff;opacity:.85"><span data-es>Síguenos para ver avances del proyecto. Pronto, el feed aquí mismo.</span><span data-eu>Jarraitu gaitzazu proiektuaren aurrerapenak ikusteko. Laster, feed-a hemen bertan.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="sectionhead">
+      <span class="eyebrow"><span data-es>Contacto</span><span data-eu>Kontaktua</span></span>
+      <h2><span data-es>¿Hablamos?</span><span data-eu>Hitz egingo dugu?</span></h2>
+      <p class="lead"><span data-es>Para apoyos de entidades, patrocinios o cualquier consulta, escríbenos por Instagram o por correo.</span><span data-eu>Erakundeen babesetarako, babesletzetarako edo edozein galderetarako, idatzi Instagramez edo postaz.</span></p>
+    </div>
+    <div class="grid cards3">
+      <div class="card"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></div><h3>Instagram</h3><p><a href="https://www.instagram.com/lezkairubikecenter/" target="_blank" rel="noopener">@lezkairubikecenter</a></p></div>
+      <div class="card"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><h3>Email</h3><p><a href="mailto:lezkairubikecenter@gmail.com">lezkairubikecenter@gmail.com</a></p></div>
+      <div class="card"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></div><h3><span data-es>Descargas</span><span data-eu>Deskargak</span></h3><p><span data-es>Memoria del proyecto (próximamente)</span><span data-eu>Proiektuaren memoria (laster)</span></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="color:#fff;gap:12px"><svg class="footer-mark" viewBox="0 0 220 220" height="48" role="img" aria-label="Lezkairu Bike Center"><rect x="4" y="4" width="212" height="212" rx="48" fill="#1f5c3d"/><rect x="13" y="13" width="194" height="194" rx="41" fill="none" stroke="#f2663c" stroke-width="2.5" opacity="0.85"/><g transform="translate(52,-12) scale(0.58)"><circle cx="58" cy="124" r="21" fill="none" stroke="#f2663c" stroke-width="8"/><circle cx="142" cy="124" r="21" fill="none" stroke="#f2663c" stroke-width="8"/><g stroke="#f2663c" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M58 124 L98 128 L86 104 L122 106 L142 124"/><path d="M98 128 L122 106"/><path d="M122 106 L131 100"/></g><g stroke="#f2663c" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M98 128 L90 112 L84 100" stroke-width="7"/><path d="M104 129 L110 113 L84 100" stroke-width="7"/><path d="M84 100 L112 90" stroke-width="10"/><path d="M112 90 L126 100" stroke-width="7"/></g><circle cx="120" cy="80" r="10.5" fill="#f2663c"/><path d="M112 74 L130 70 L127 79 Z" fill="#f2663c"/></g><text x="110" y="134" text-anchor="middle" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" font-size="60" letter-spacing="2" fill="#f6f1e7">LBC</text><rect x="52" y="150" width="116" height="38" rx="10" fill="none" stroke="#f6f1e7" stroke-width="1.6" opacity="0.9"/><text x="110" y="167" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="#f6f1e7">LEZKAIRU</text><text x="110" y="182" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-weight="700" font-size="11.5" letter-spacing="2.2" fill="#f2663c">BIKE CENTER</text></svg> Lezkairu Bike Center</div>
+        <p style="margin-top:12px;max-width:40ch"><span data-es>Circuito permanente de BTT en la ladera de Lezkairu – Mendillorri, Pamplona. Una iniciativa ciudadana.</span><span data-eu>BTT zirkuitu iraunkorra Lezkairu – Mendillorri aldapan, Iruñea. Herritarren ekimena.</span></p>
+      </div>
+      <div>
+        <h3 style="color:#fff;font-size:1rem"><span data-es>Secciones</span><span data-eu>Atalak</span></h3>
+        <p style="margin-top:8px"><a href="#proyecto"><span data-es>El proyecto</span><span data-eu>Proiektua</span></a><br>
+        <a href="#trazado"><span data-es>El trazado</span><span data-eu>Ibilbidea</span></a><br>
+        <a href="#apoya"><span data-es>Apoya</span><span data-eu>Babestu</span></a><br>
+        <a href="#sponsors">Sponsors</a></p>
+      </div>
+      <div>
+        <h3 style="color:#fff;font-size:1rem"><span data-es>Síguenos</span><span data-eu>Jarraitu</span></h3>
+        <p style="margin-top:8px"><a href="https://www.instagram.com/lezkairubikecenter/" target="_blank" rel="noopener">@lezkairubikecenter</a><br><a href="mailto:lezkairubikecenter@gmail.com">lezkairubikecenter@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="fine">
+      <span data-es>© 2026 Lezkairu Bike Center · Iniciativa ciudadana · Los datos que facilites se usan solo para esta campaña.</span>
+      <span data-eu>© 2026 Lezkairu Bike Center · Herritarren ekimena · Emandako datuak kanpaina honetarako soilik erabiliko dira.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.getElementById('btn-es').classList.toggle('active',l==='es');
+    document.getElementById('btn-eu').classList.toggle('active',l==='eu');
+    try{localStorage.setItem('lbc_lang',l);}catch(e){}
+  }
+  (function(){try{var l=localStorage.getItem('lbc_lang');if(l)setLang(l);}catch(e){}})();
+
+  document.getElementById('menuBtn').addEventListener('click',function(){
+    document.getElementById('mainnav').classList.toggle('open');
+  });
+
+  // Apoyos: pon aquí el número real de respuestas del Google Form cuando quieras actualizarlo
+  var GOAL=1000, BASE=0;
+  function render(){
+    var c=BASE;
+    document.getElementById('heroCount').textContent=c.toLocaleString('es-ES');
+    document.getElementById('count2').textContent=c.toLocaleString('es-ES');
+    var pct=Math.min(100,Math.round(c/GOAL*100));
+    document.getElementById('bar').style.width=(c>0?Math.max(2,pct):0)+'%';
+  }
+  render();
+
+  var shareData={title:'Lezkairu Bike Center',text:'Apoya el circuito permanente de BTT para Lezkairu',url:location.href};
+  document.getElementById('shareBtn').addEventListener('click',function(e){
+    e.preventDefault();
+    if(navigator.share){navigator.share(shareData).catch(function(){});}
+    else{window.open('https://www.instagram.com/lezkairubikecenter/','_blank');}
+  });
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Entrada cinética del hero
+  (function(){
+    var hero=document.getElementById('hero');
+    if(!hero)return;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('in');});});
+  })();
+
+  // Scroll reveal (subtle, respects reduced motion)
+  (function(){
+    var els=document.querySelectorAll('.sectionhead,.card,.firma,.map-box,.ig,table.data,.logos,.lvl');
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
+    els.forEach(function(el){el.classList.add('reveal');});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  })();
+
+  // Parallax sutil del fondo del hero (solo transform, solo desktop, respeta reduced-motion)
+  (function(){
+    if(reduce)return;
+    var hill=document.querySelector('.hero .hillsvg');
+    var wrap=document.querySelector('.hero .wrap');
+    if(!hill||window.innerWidth<720)return;
+    var ticking=false;
+    function upd(){
+      var y=window.pageYOffset||0;
+      if(y<window.innerHeight){
+        hill.style.transform='translateY('+(y*0.18)+'px)';
+        wrap.style.transform='translateY('+(y*0.06)+'px)';
+      }
+      ticking=false;
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+    upd();
+  })();
+</script>
+</body>
+</html>
