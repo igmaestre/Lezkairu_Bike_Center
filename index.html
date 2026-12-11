@@ -36,11 +36,11 @@
 
   /* NAV */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav .wrap{display:flex;align-items:center;gap:16px;height:72px}
+  .nav .wrap{display:flex;align-items:center;gap:16px;height:92px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--forest-dark);font-size:1.2rem;text-decoration:none}
-  .brand .logo-mark{height:56px;width:auto;display:block}
-  .brand .footer-mark{height:48px;width:auto;display:block;flex:0 0 auto}
-  @media(max-width:480px){.brand .logo-mark{height:48px}}
+  .brand .logo-mark{height:80px;width:auto;display:block}
+  .brand .footer-mark{height:72px;width:auto;display:block;flex:0 0 auto}
+  @media(max-width:480px){.brand .logo-mark{height:62px}}
   .brand .dot{width:28px;height:28px;border-radius:8px;background:var(--forest);display:grid;place-items:center;color:#fff;font-size:1rem}
   .nav nav{margin-left:auto;display:flex;gap:24px;align-items:center}
   .nav nav a{color:var(--ink);font-weight:700;font-size:1.02rem;letter-spacing:.01em}
@@ -49,12 +49,12 @@
   .langtoggle button{border:0;background:transparent;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted)}
   .langtoggle button.active{background:var(--forest);color:#fff}
   .nav .menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:1.5rem;cursor:pointer}
-  @media(max-width:960px){
+  @media(max-width:1040px){
     .nav nav{display:none}
-    .nav nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--sand);padding:18px 20px;border-bottom:1px solid var(--line);gap:4px}
+    .nav nav.open{display:flex;position:absolute;top:92px;left:0;right:0;flex-direction:column;background:var(--sand);padding:18px 20px;border-bottom:1px solid var(--line);gap:4px}
     .nav nav.open a{font-size:1.15rem;padding:10px 2px}
     .nav .menu-btn{display:block}
-    .brand .logo-mark{height:50px}
+    .brand .logo-mark{height:68px}
     .langtoggle{margin-left:auto}
   }
 
@@ -155,6 +155,12 @@
   .zonas-links a:hover{border-color:var(--orange);color:var(--orange-dark);transform:translateY(-1px)}
   .zonas-links a .zl-ext{font-size:.72rem;opacity:.7}
   .zonas-links .zl-plain{font-size:.83rem;color:var(--muted);padding:5px 4px}
+  .navmap{display:block;width:100%;height:auto}
+  .navmap a{text-decoration:none;cursor:pointer}
+  .navmap .zp{transition:fill .18s ease}
+  .navmap a:hover .zp,.navmap a:focus-visible .zp{fill:var(--orange)}
+  .navmap a:hover .zt,.navmap a:focus-visible .zt{fill:var(--orange-dark)}
+  .navmap a:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
   table.data{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   table.data th,table.data td{padding:11px 13px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
   table.data th{background:var(--forest);color:#fff;font-weight:700}
@@ -202,6 +208,8 @@
   .logo-cta h3{font-size:1.25rem;margin-bottom:6px}
   .logo-cta p{color:var(--muted);font-size:.95rem;max-width:52ch}
   .logo-cta .btn{flex:0 0 auto}
+  .logo-cta-alt{margin-top:10px;font-size:.9rem;color:var(--muted)}
+  .logo-cta-alt a{color:var(--forest);font-weight:600;text-decoration:underline}
 
   /* INSTAGRAM */
   .ig{background:linear-gradient(135deg,#feda75,#fa7e1e 35%,#d62976 70%,#962fbf);border-radius:20px;padding:34px;color:#fff;text-align:center}
@@ -450,48 +458,53 @@
     </div>
     <div class="map-wrap">
       <div class="map-box">
-        <svg viewBox="0 0 520 430" width="100%" role="img" aria-label="Mapa de las zonas MTB de Navarra con Lezkairu en el centro como campo de entrenamiento">
-          <rect width="520" height="430" rx="14" fill="#eaf1ea"/>
-          <path d="M120,55 L300,42 L420,95 L440,185 L380,300 L300,395 L215,350 L135,260 L88,160 Z" fill="#d7e6d7" stroke="#b7ccb7" stroke-width="2"/>
-          <!-- conexiones desde Lezkairu -->
-          <g stroke="#f2663c" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7">
-            <line x1="250" y1="212" x2="150" y2="100"/>
-            <line x1="250" y1="212" x2="245" y2="98"/>
-            <line x1="250" y1="212" x2="305" y2="150"/>
-            <line x1="250" y1="212" x2="400" y2="120"/>
-            <line x1="250" y1="212" x2="188" y2="222"/>
-            <line x1="250" y1="212" x2="258" y2="178"/>
-            <line x1="250" y1="212" x2="330" y2="320"/>
-            <line x1="250" y1="212" x2="178" y2="305"/>
+        <svg class="navmap" viewBox="0 0 520 460" width="100%" role="img" aria-label="Mapa real de Navarra con las principales zonas de MTB y enduro y Lezkairu (Pamplona) en el centro como campo de entrenamiento">
+          <rect width="520" height="460" rx="14" fill="#eaf1ea"/>
+          <!-- contorno real de Navarra (proyección de la frontera oficial) -->
+          <path d="M251.3,26.0L257.2,27.3L256.0,33.4L260.6,43.0L267.7,43.6L271.9,35.0L270.2,32.3L276.4,30.5L297.4,38.7L302.6,36.7L308.9,42.5L309.5,61.2L305.0,64.7L302.5,79.1L289.7,91.3L296.6,103.1L315.4,108.4L320.0,85.2L333.4,82.1L325.1,95.8L335.0,103.8L345.8,101.5L360.2,109.1L361.0,114.5L366.8,109.6L374.0,116.4L388.9,118.8L403.3,130.2L411.2,127.0L432.4,130.8L444.0,126.0L450.8,139.3L438.1,139.5L430.4,145.6L430.5,154.8L422.3,161.4L421.6,175.5L424.3,179.2L420.4,185.9L412.9,186.6L412.9,191.7L408.1,191.4L402.5,200.9L385.5,204.2L383.6,218.4L380.3,221.0L358.8,219.5L357.7,230.3L352.8,230.4L357.5,233.7L348.1,239.8L347.9,248.2L333.3,248.4L328.4,259.5L332.9,268.0L318.1,284.9L314.1,298.3L320.7,304.9L305.7,323.7L307.4,329.3L301.7,346.7L307.2,355.8L305.7,371.9L312.6,377.5L315.8,387.4L324.7,387.6L326.0,396.2L301.6,434.0L288.8,430.7L271.3,433.9L250.9,418.9L237.7,421.3L226.6,410.0L212.3,410.2L197.7,400.1L197.5,387.2L212.5,365.5L224.0,368.5L232.5,365.0L236.7,369.8L245.4,364.4L240.8,358.2L245.4,352.9L240.1,352.7L235.6,346.1L219.0,343.5L208.8,333.0L204.0,334.9L204.3,324.3L195.0,321.1L194.0,313.2L184.1,311.2L177.5,302.5L157.2,307.4L159.6,301.2L151.7,292.2L152.4,286.1L138.9,289.6L117.5,278.6L114.6,272.2L112.3,275.1L105.6,271.8L102.3,276.9L100.8,272.7L90.5,270.9L85.4,259.9L92.2,257.7L91.2,233.7L86.0,231.4L79.1,243.1L77.1,237.2L71.0,237.8L69.2,230.4L87.1,215.2L95.6,218.7L94.4,223.5L114.5,217.4L113.4,210.7L108.4,209.4L106.8,197.3L108.4,192.8L120.1,190.1L116.1,179.4L126.3,163.2L122.1,148.0L125.4,147.0L125.9,138.1L131.3,131.3L137.6,135.6L151.2,133.5L156.0,124.6L168.3,122.2L170.4,117.0L167.6,108.0L172.1,103.0L171.6,97.6L187.8,88.1L197.6,76.9L193.6,72.6L195.0,50.9L201.9,56.2L202.1,49.8L204.9,49.3L206.5,54.7L220.6,44.5L223.1,32.8L251.3,26.0Z" fill="#d7e6d7" stroke="#9bbd9b" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- conexiones desde Lezkairu/Pamplona -->
+          <g stroke="#f2663c" stroke-width="1.3" stroke-dasharray="3 4" opacity=".6" fill="none">
+            <line x1="258" y1="173" x2="280" y2="122"/>
+            <line x1="258" y1="173" x2="254" y2="45"/>
+            <line x1="258" y1="173" x2="222" y2="118"/>
+            <line x1="258" y1="173" x2="422" y2="144"/>
+            <line x1="258" y1="173" x2="227" y2="180"/>
+            <line x1="258" y1="173" x2="290" y2="350"/>
+            <line x1="258" y1="173" x2="170" y2="213"/>
           </g>
-          <!-- zonas -->
-          <g font-size="11" fill="#2b3a2f" font-weight="600">
-            <circle cx="150" cy="100" r="5" fill="#2f7fd1"/><text x="122" y="90">Irrisarri / Bidasoa</text>
-            <circle cx="245" cy="98" r="5" fill="#2f7fd1"/><text x="255" y="92">Basaburua</text>
-            <circle cx="305" cy="150" r="5" fill="#2f7fd1"/><text x="315" y="146">Eremua</text>
-            <circle cx="400" cy="120" r="5" fill="#2f7fd1"/><text x="352" y="112">Larra-Belagua</text>
-            <circle cx="258" cy="178" r="5" fill="#2f7fd1"/><text x="266" y="174">Ezkaba</text>
-            <circle cx="188" cy="222" r="5" fill="#2f7fd1"/><text x="96" y="226">Etxauri-Izkue</text>
-            <circle cx="330" cy="320" r="5" fill="#2f7fd1"/><text x="340" y="324">Bardenas</text>
-            <circle cx="178" cy="305" r="5" fill="#2f7fd1"/><text x="98" y="309">T. Estella</text>
+          <!-- zonas MTB (puntos en su ubicación real) -->
+          <g font-size="11" font-weight="600" fill="#1f3a4d">
+            <a href="https://www.irrisarriland.com" target="_blank" rel="noopener" aria-label="Irrisarri Land (web oficial)">
+              <circle class="zp" cx="254" cy="45" r="5.2" fill="#2f7fd1"/><text class="zt" x="263" y="43">Irrisarri Land</text>
+            </a>
+            <a href="https://basaburuamtb.com" target="_blank" rel="noopener" aria-label="Basaburua MTB (web oficial)">
+              <circle class="zp" cx="222" cy="118" r="5.2" fill="#2f7fd1"/><text class="zt" x="214" y="116" text-anchor="end">Basaburua</text>
+            </a>
+            <a href="https://eremua.com" target="_blank" rel="noopener" aria-label="Eremua (web oficial)">
+              <circle class="zp" cx="280" cy="122" r="5.2" fill="#2f7fd1"/><text class="zt" x="289" y="120">Eremua</text>
+            </a>
+            <g><circle cx="422" cy="144" r="5" fill="#8aa6b5"/><text x="414" y="142" text-anchor="end" fill="#5a6b73">Larra-Belagua</text></g>
+            <g><circle cx="227" cy="180" r="5" fill="#8aa6b5"/><text x="220" y="171" text-anchor="end" fill="#5a6b73">Etxauri</text></g>
+            <g><circle cx="170" cy="213" r="5" fill="#8aa6b5"/><text x="162" y="217" text-anchor="end" fill="#5a6b73">Estella</text></g>
+            <a href="https://bardenasreales.es" target="_blank" rel="noopener" aria-label="Bardenas Reales (web oficial)">
+              <circle class="zp" cx="290" cy="350" r="5.2" fill="#2f7fd1"/><text class="zt" x="299" y="354">Bardenas Reales</text>
+            </a>
           </g>
-          <!-- Lezkairu centro -->
+          <!-- Lezkairu / Pamplona (centro) -->
           <g>
-            <circle cx="250" cy="212" r="13" fill="#f2663c" opacity=".2"/>
-            <path d="M250,200 l3.4,7 l7.6,.6 l-5.8,5 l1.8,7.4 l-7-4 l-7,4 l1.8,-7.4 l-5.8,-5 l7.6,-.6 Z" fill="#f2663c"/>
-            <text x="250" y="238" text-anchor="middle" font-size="12.5" font-weight="800" fill="#d8512b">Lezkairu</text>
+            <circle cx="258" cy="173" r="14" fill="#f2663c" opacity=".18"/>
+            <path d="M258,160 l3.5,7.2 l7.9,.6 l-6,5.2 l1.9,7.7 l-7.3,-4.1 l-7.3,4.1 l1.9,-7.7 l-6,-5.2 l7.9,-.6 Z" fill="#f2663c"/>
+            <text x="258" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#d8512b">Lezkairu · Pamplona</text>
           </g>
         </svg>
-        <p class="form-note"><span data-es>Mapa orientativo de las principales zonas MTB de Navarra. Lezkairu, en Pamplona, como campo de entrenamiento y puerta de entrada.</span><span data-eu>Nafarroako MTB gune nagusien mapa orientagarria. Lezkairu, Iruñean, entrenamendu-zelai eta sarrera gisa.</span></p>
+        <p class="form-note"><span data-es>Mapa sobre el contorno real de Navarra. Cada punto está en su ubicación geográfica real; los puntos azules enlazan a su web oficial. Lezkairu, en Pamplona, como campo de entrenamiento y puerta de entrada.</span><span data-eu>Nafarroaren benetako mugaren gaineko mapa. Puntu bakoitza bere benetako kokapenean dago; puntu urdinek beren webgune ofizialera daramate. Lezkairu, Iruñean, entrenamendu-zelai eta sarrera gisa.</span></p>
         <div class="zonas-links">
           <span class="zl-title"><span data-es>Explora las zonas:</span><span data-eu>Ezagutu guneak:</span></span>
           <a href="https://eremua.com" target="_blank" rel="noopener">Eremua <span class="zl-ext" aria-hidden="true">↗</span></a>
+          <a href="https://basaburuamtb.com" target="_blank" rel="noopener">Basaburua MTB <span class="zl-ext" aria-hidden="true">↗</span></a>
           <a href="https://www.irrisarriland.com" target="_blank" rel="noopener">Irrisarri Land <span class="zl-ext" aria-hidden="true">↗</span></a>
           <a href="https://bardenasreales.es" target="_blank" rel="noopener">Bardenas Reales <span class="zl-ext" aria-hidden="true">↗</span></a>
-          <span class="zl-plain">Basaburua</span>
-          <span class="zl-plain">Larra-Belagua</span>
-          <span class="zl-plain">Etxauri-Izkue</span>
-          <span class="zl-plain">Tierra Estella</span>
+          <a href="https://www.visitnavarra.es/es/bici-y-btt" target="_blank" rel="noopener"><span data-es>Toda la red BTT (Turismo de Navarra)</span><span data-eu>BTT sare osoa (Nafarroako Turismoa)</span> <span class="zl-ext" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="grid" style="grid-template-columns:1fr;gap:16px">
@@ -564,9 +577,10 @@
     <div class="logo-cta">
       <div>
         <h3><span data-es>¿Quieres apoyar la iniciativa? ¡Envíanos tu logo!</span><span data-eu>Ekimena babestu nahi duzu? Bidali zure logoa!</span></h3>
-        <p><span data-es>Clubes, escuelas, AMPAs y comercios: mándanos el logo de tu entidad y lo sumamos a este muro de apoyos. Lo revisamos y lo publicamos en un momento.</span><span data-eu>Klubak, eskolak, guraso-elkarteak eta dendak: bidali zure erakundearen logoa eta babesen horma honetara gehituko dugu. Berrikusi eta berehala argitaratuko dugu.</span></p>
+        <p><span data-es>Clubes, escuelas, AMPAs, comercios y marcas: sube el <strong>archivo de tu logo</strong> (PNG o SVG), el <strong>nombre</strong> de tu entidad y un <strong>email</strong> de contacto. Lo revisamos y lo sumamos a este muro de apoyos.</span><span data-eu>Klubak, eskolak, guraso-elkarteak, dendak eta markak: igo zure <strong>logoaren fitxategia</strong> (PNG edo SVG), zure erakundearen <strong>izena</strong> eta harremanetarako <strong>emaila</strong>. Berrikusi eta babesen horma honetara gehituko dugu.</span></p>
+        <p class="logo-cta-alt"><span data-es>¿Prefieres hacerlo por email? Escríbenos a </span><span data-eu>Nahiago duzu emailez? Idatzi hona: </span><a href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AEmail%20de%20contacto%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias.">lezkairubikecenter@gmail.com</a></p>
       </div>
-      <a class="btn btn-primary" href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> <span data-es>Enviar nuestro logo</span><span data-eu>Gure logoa bidali</span></a>
+      <a class="btn btn-primary" id="entidadFormBtn" href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AEmail%20de%20contacto%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> <span class="entidad-btn-label" data-es>Enviar nuestro logo</span><span class="entidad-btn-label" data-eu>Gure logoa bidali</span></a>
     </div>
     <p class="form-note" style="margin-top:14px"><span data-es>Los logos se publican tras una revisión rápida del equipo, para que el muro refleje apoyos reales.</span><span data-eu>Logoak taldearen berrikuspen azkar baten ondoren argitaratzen dira, hormak benetako babesak islatu ditzan.</span></p>
   </div>
@@ -765,6 +779,22 @@
   }
   fetchApoyos();
   setInterval(fetchApoyos,60000);
+
+  /* Formulario de envío de logo de entidades. Cuando el formulario de Google esté listo,
+     pega su enlace aquí (entre las comillas) y el botón pasará a abrirlo automáticamente.
+     Mientras esté vacío, el botón envía el logo por email. */
+  var ENTIDAD_FORM_URL='';
+  (function(){
+    var btn=document.getElementById('entidadFormBtn');
+    if(btn&&ENTIDAD_FORM_URL){
+      btn.href=ENTIDAD_FORM_URL;
+      btn.target='_blank';
+      btn.rel='noopener';
+      Array.prototype.forEach.call(btn.querySelectorAll('.entidad-btn-label'),function(l){
+        l.textContent=(l.getAttribute('data-eu')!==null)?'Logoa bidali (formularioa)':'Enviar nuestro logo';
+      });
+    }
+  })();
 
   var shareData={title:'Lezkairu Bike Center',text:'Apoya el circuito permanente de BTT para Lezkairu',url:location.href};
   document.getElementById('shareBtn').addEventListener('click',function(e){
