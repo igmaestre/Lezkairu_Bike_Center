@@ -36,23 +36,25 @@
 
   /* NAV */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav .wrap{display:flex;align-items:center;gap:16px;height:62px}
+  .nav .wrap{display:flex;align-items:center;gap:16px;height:72px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--forest-dark);font-size:1.2rem;text-decoration:none}
-  .brand .logo-mark{height:46px;width:auto;display:block}
+  .brand .logo-mark{height:56px;width:auto;display:block}
   .brand .footer-mark{height:48px;width:auto;display:block;flex:0 0 auto}
-  @media(max-width:480px){.brand .logo-mark{height:40px}}
+  @media(max-width:480px){.brand .logo-mark{height:48px}}
   .brand .dot{width:28px;height:28px;border-radius:8px;background:var(--forest);display:grid;place-items:center;color:#fff;font-size:1rem}
-  .nav nav{margin-left:auto;display:flex;gap:20px;align-items:center}
-  .nav nav a{color:var(--ink);font-weight:600;font-size:.92rem}
+  .nav nav{margin-left:auto;display:flex;gap:24px;align-items:center}
+  .nav nav a{color:var(--ink);font-weight:700;font-size:1.02rem;letter-spacing:.01em}
   .nav nav a:hover{color:var(--orange)}
   .langtoggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .langtoggle button{border:0;background:transparent;padding:5px 11px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
+  .langtoggle button{border:0;background:transparent;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted)}
   .langtoggle button.active{background:var(--forest);color:#fff}
   .nav .menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:1.5rem;cursor:pointer}
-  @media(max-width:860px){
+  @media(max-width:960px){
     .nav nav{display:none}
-    .nav nav.open{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--sand);padding:16px 20px;border-bottom:1px solid var(--line);gap:14px}
+    .nav nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--sand);padding:18px 20px;border-bottom:1px solid var(--line);gap:4px}
+    .nav nav.open a{font-size:1.15rem;padding:10px 2px}
     .nav .menu-btn{display:block}
+    .brand .logo-mark{height:50px}
     .langtoggle{margin-left:auto}
   }
 
