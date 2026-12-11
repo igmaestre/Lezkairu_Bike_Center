@@ -217,6 +217,17 @@
   .idea p{font-size:1.02rem;font-weight:600;color:var(--ink);line-height:1.35;margin:0}
   .idea .idea-ic{width:22px;height:22px;color:var(--orange)}
   .ideas-note{margin-top:16px}
+  #tecnica .card{cursor:pointer;position:relative}
+  #tecnica .card:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  #tecnica .card .tec-photo{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .45s ease,opacity .35s ease,margin-top .35s ease}
+  #tecnica .card.open .tec-photo{max-height:340px;opacity:1;margin-top:14px}
+  #tecnica .card .tec-photo img{width:100%;display:block;border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+  #tecnica .card .tec-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--forest)}
+  #tecnica .card .tec-toggle .tec-ic{width:15px;height:15px;transition:transform .3s ease}
+  #tecnica .card.open .tec-toggle .tec-ic{transform:rotate(180deg)}
+  #tecnica .card.open .tec-toggle .t-ver{display:none}
+  #tecnica .card .tec-toggle .t-ocultar{display:none}
+  #tecnica .card.open .tec-toggle .t-ocultar{display:inline}
 
   /* INSTAGRAM */
   .ig{background:linear-gradient(135deg,#feda75,#fa7e1e 35%,#d62976 70%,#962fbf);border-radius:20px;padding:34px;color:#fff;text-align:center}
@@ -367,36 +378,48 @@
         <span class="pill" style="background:#3aa655"><span data-es>Verde · L1</span><span data-eu>Berdea · L1</span></span>
         <h3><span data-es>Trazada y frenada</span><span data-eu>Trazadura eta balaztatzea</span></h3>
         <p><span data-es>La base: elegir la línea, mirar lejos y frenar en el punto justo. Donde empiezan los más pequeños y quien nunca ha bajado.</span><span data-eu>Oinarria: lerroa aukeratu, urrunera begiratu eta puntu egokian balaztatu. Txikienak eta inoiz jaitsi ez direnak hemen hasten dira.</span></p>
+        <span class="tec-toggle"><span class="t-ver"><span data-es>Ver foto</span><span data-eu>Ikusi argazkia</span></span><span class="t-ocultar"><span data-es>Ocultar</span><span data-eu>Ezkutatu</span></span><svg class="tec-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <div class="tec-photo"><img loading="lazy" src="tecnica/t1_trazada_frenada.jpg" alt="Ciclista trazando la línea y frenando en un sendero de bosque"></div>
       </div>
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c6 0 9-3 9-9 0-4 2-6 6-6"/><path d="M15 6h3V3"/><path d="M18 6l3-3"/></svg></div>
         <span class="pill" style="background:#2f7fd1"><span data-es>Azul · L2</span><span data-eu>Urdina · L2</span></span>
         <h3><span data-es>Curvas y peraltes</span><span data-eu>Bihurguneak eta peraltak</span></h3>
         <p><span data-es>Apoyar la bici en el peralte, encadenar curvas y mantener la velocidad sin pedalear. El salto de nivel más divertido.</span><span data-eu>Bizikleta peraltean bermatu, bihurguneak kateatu eta abiadura mantendu pedalatu gabe. Mailaz igotzeko saltorik dibertigarriena.</span></p>
+        <span class="tec-toggle"><span class="t-ver"><span data-es>Ver foto</span><span data-eu>Ikusi argazkia</span></span><span class="t-ocultar"><span data-es>Ocultar</span><span data-eu>Ezkutatu</span></span><svg class="tec-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <div class="tec-photo"><img loading="lazy" src="tecnica/t2_curvas_peraltes.jpg" alt="Ciclista inclinando la bici en una curva peraltada de tierra"></div>
       </div>
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
         <span class="pill" style="background:#d64545"><span data-es>Rojo · L3</span><span data-eu>Gorria · L3</span></span>
         <h3><span data-es>Rock garden y raíces</span><span data-eu>Rock garden eta sustraiak</span></h3>
         <p><span data-es>Terreno técnico: piedras, raíces y escalones. Se trabaja la tracción, el equilibrio y soltar los frenos cuando toca.</span><span data-eu>Lur teknikoa: harriak, sustraiak eta mailak. Trakzioa, oreka eta balaztak askatzen ikasten da.</span></p>
+        <span class="tec-toggle"><span class="t-ver"><span data-es>Ver foto</span><span data-eu>Ikusi argazkia</span></span><span class="t-ocultar"><span data-es>Ocultar</span><span data-eu>Ezkutatu</span></span><svg class="tec-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <div class="tec-photo"><img loading="lazy" src="tecnica/t3_rock_garden.jpg" alt="Ciclista superando un tramo de piedras y raíces en el bosque"></div>
       </div>
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
         <span class="pill" style="background:#2b2b2b"><span data-es>Negro · L4</span><span data-eu>Beltza · L4</span></span>
         <h3><span data-es>Saltos y drops</span><span data-eu>Jauziak eta drop-ak</span></h3>
         <p><span data-es>Vuelo, recepción y confianza en el aire, con progresión por tamaños. El sendero para los riders que ya dominan la bajada.</span><span data-eu>Hegaldia, harrera eta aireko konfiantza, tamainaz tamaina progresioarekin. Jaitsiera menderatzen dutenentzako bidezidorra.</span></p>
+        <span class="tec-toggle"><span class="t-ver"><span data-es>Ver foto</span><span data-eu>Ikusi argazkia</span></span><span class="t-ocultar"><span data-es>Ocultar</span><span data-eu>Ezkutatu</span></span><svg class="tec-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <div class="tec-photo"><img loading="lazy" src="tecnica/t4_saltos_drops.jpg" alt="Ciclista saltando con la bici en un sendero de bosque"></div>
       </div>
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5 0 2.5-5 5-5s2.5 10 5 10 2.5-5 5-5 2.5 5 5 5"/></svg></div>
         <span class="pill" style="background:var(--orange)"><span data-es>Pump track</span><span data-eu>Pump track</span></span>
         <h3><span data-es>Bombeo y ritmo</span><span data-eu>Ponpaketa eta erritmoa</span></h3>
         <p><span data-es>Generar velocidad sin pedalear a base de bombeo. El mejor gimnasio para la técnica y la forma física, apto desde cero.</span><span data-eu>Abiadura sortu pedalatu gabe, ponpaketaren bidez. Teknika eta forma fisikorako gimnasiorik onena, zerotik egokia.</span></p>
+        <span class="tec-toggle"><span class="t-ver"><span data-es>Ver foto</span><span data-eu>Ikusi argazkia</span></span><span class="t-ocultar"><span data-es>Ocultar</span><span data-eu>Ezkutatu</span></span><svg class="tec-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <div class="tec-photo"><img loading="lazy" src="tecnica/t5_pumptrack.jpg" alt="Pump track con ondulaciones para generar velocidad por bombeo"></div>
       </div>
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></div>
         <span class="pill" style="background:var(--forest)"><span data-es>Anillo · escuela</span><span data-eu>Ingurubidea · eskola</span></span>
         <h3><span data-es>Pedaleo y equilibrio</span><span data-eu>Pedalatzea eta oreka</span></h3>
         <p><span data-es>El anillo perimetral enlaza todo y sirve de calentamiento y de aula para la escuela: posición, cambios y manejo antes de subir de nivel.</span><span data-eu>Ingurubideak dena lotzen du eta eskolarako berotze eta ikasgela da: posizioa, abiadurak eta trebetasuna maila igo aurretik.</span></p>
+        <span class="tec-toggle"><span class="t-ver"><span data-es>Ver foto</span><span data-eu>Ikusi argazkia</span></span><span class="t-ocultar"><span data-es>Ocultar</span><span data-eu>Ezkutatu</span></span><svg class="tec-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <div class="tec-photo"><img loading="lazy" src="tecnica/t6_pedaleo_anillo.jpg" alt="Ciclista pedaleando entre árboles en un sendero del anillo"></div>
       </div>
     </div>
   </div>
@@ -535,13 +558,15 @@
   </div>
 </section>
 
-<!-- STRIP CICLOTURISMO -->
+<!-- STRIP MTB NAVARRA — cifras de fuentes oficiales/propias:
+     300 km y 21 rutas: estación de Eremua (eremua.com, apartado Rutas, dic. 2026)
+     10 km de pistas y 7 descensos en 4 niveles: bike park de Irrisarri Land (irrisarriland.com/en/irrisarri-bike-park, dic. 2026) -->
 <section class="strip" style="padding:40px 0">
   <div class="wrap">
-    <div><div class="n">44.000 M€</div><div class="l"><span data-es>mueve el cicloturismo en Europa</span><span data-eu>zikloturismoak Europan</span></div></div>
-    <div><div class="n">+30</div><div class="l"><span data-es>zonas MTB en Navarra</span><span data-eu>MTB gune Nafarroan</span></div></div>
-    <div><div class="n">2020</div><div class="l"><span data-es>plan foral de cicloturismo</span><span data-eu>zikloturismo foru-plana</span></div></div>
-    <div><div class="n">365</div><div class="l"><span data-es>días al año, en la ciudad</span><span data-eu>egun urtean, hirian</span></div></div>
+    <div><div class="n">300 km</div><div class="l"><span data-es>de senderos BTT · Eremua (Navarra)</span><span data-eu>BTT sendero · Eremua (Nafarroa)</span></div></div>
+    <div><div class="n">21</div><div class="l"><span data-es>rutas señalizadas · Eremua</span><span data-eu>ibilbide seinaleztatu · Eremua</span></div></div>
+    <div><div class="n">10 km</div><div class="l"><span data-es>de descensos · bike park Irrisarri Land</span><span data-eu>jaitsiera · Irrisarri Land bike park</span></div></div>
+    <div><div class="n">7</div><div class="l"><span data-es>pistas de descenso en 4 niveles · Irrisarri Land</span><span data-eu>jaitsiera-pista 4 mailatan · Irrisarri Land</span></div></div>
   </div>
 </section>
 
@@ -828,6 +853,25 @@
   /* Formulario de envío de logo de entidades. Cuando el formulario de Google esté listo,
      pega su enlace aquí (entre las comillas) y el botón pasará a abrirlo automáticamente.
      Mientras esté vacío, el botón envía el logo por email. */
+  /* Técnica: pinchar en una tarjeta muestra/oculta su foto */
+  (function(){
+    var cards=document.querySelectorAll('#tecnica .card');
+    Array.prototype.forEach.call(cards,function(c){
+      if(!c.querySelector('.tec-photo'))return;
+      c.setAttribute('role','button');
+      c.setAttribute('tabindex','0');
+      c.setAttribute('aria-expanded','false');
+      function toggle(){
+        var open=c.classList.toggle('open');
+        c.setAttribute('aria-expanded',open?'true':'false');
+      }
+      c.addEventListener('click',toggle);
+      c.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
+      });
+    });
+  })();
+
   var ENTIDAD_FORM_URL='';
   (function(){
     var btn=document.getElementById('entidadFormBtn');
