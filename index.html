@@ -257,6 +257,10 @@
   .contactlink{display:inline-flex;align-items:center;gap:7px}
   .contactlink .ic{width:18px;height:18px;color:var(--forest)}
 
+  .construction-banner{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;font-family:var(--font-body);font-size:.85rem;font-weight:600;line-height:1.3;padding:8px 16px;text-align:center}
+  .construction-banner .ic{width:16px;height:16px;flex:0 0 auto;color:var(--orange)}
+  @media(max-width:480px){.construction-banner{font-size:.77rem;padding:7px 12px}}
+
   [data-eu]{display:none}
   html[lang="eu"] [data-es]{display:none}
   html[lang="eu"] [data-eu]{display:inline}
@@ -265,6 +269,12 @@
 </style>
 </head>
 <body>
+
+<div class="construction-banner" role="status">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20"/><path d="m4 20 5-9 4 4 3-5 4 10"/><path d="M14 2 9 7"/><path d="m14 2 5 5"/></svg>
+  <span data-es>Web en construcción: seguimos añadiendo contenido. ¡Ya puedes firmar y sumarte!</span>
+  <span data-eu>Webgunea eraikitzen: edukia gehitzen jarraitzen dugu. Dagoeneko sinatu eta bat egin zaitezke!</span>
+</div>
 
 <header class="nav">
   <div class="wrap">
