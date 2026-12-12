@@ -261,6 +261,25 @@
   .construction-banner .ic{width:16px;height:16px;flex:0 0 auto;color:var(--orange)}
   @media(max-width:480px){.construction-banner{font-size:.77rem;padding:7px 12px}}
 
+  /* ---- Intro de portada: fundido de marca ---- */
+  .lbc-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;overflow:hidden;
+    background:radial-gradient(120% 100% at 50% 40%,#1f5c3d,#0c2a1b 70%,#07180f);will-change:transform,opacity;
+    animation:lbcPanel 2.6s ease forwards}
+  html.lbc-seen .lbc-intro,.lbc-intro.done{display:none!important}
+  .lbc-intro .mk{font-family:var(--font-display);font-weight:900;text-transform:uppercase;color:#fff;line-height:.9;letter-spacing:.01em;padding:0 16px}
+  .lbc-intro .l1{display:block;font-size:clamp(3.4rem,17vw,9.5rem)}
+  .lbc-intro .l2{display:block;font-size:clamp(1.5rem,5.6vw,3rem);letter-spacing:.18em;color:#ffb59c;margin-top:.22em;font-weight:800}
+  .lbc-intro .rule{height:4px;width:0;background:var(--orange);margin:22px auto 0;border-radius:2px}
+  .lbc-intro .skip{position:absolute;bottom:18px;right:18px;font-family:var(--font-body);font-size:.78rem;color:rgba(255,255,255,.72);background:none;border:0;cursor:pointer;padding:10px}
+  .lbc-intro .l1,.lbc-intro .l2{opacity:0;transform:translateY(28px);animation:lbcRise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  .lbc-intro .l1{animation-delay:.12s}
+  .lbc-intro .l2{animation-delay:.34s}
+  .lbc-intro .rule{animation:lbcRule .5s ease .66s forwards}
+  @keyframes lbcRise{to{opacity:1;transform:translateY(0)}}
+  @keyframes lbcRule{to{width:min(240px,46vw)}}
+  @keyframes lbcPanel{0%,73%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}}
+  @media(prefers-reduced-motion:reduce){.lbc-intro{display:none!important}}
+
   [data-eu]{display:none}
   html[lang="eu"] [data-es]{display:none}
   html[lang="eu"] [data-eu]{display:inline}
@@ -269,6 +288,11 @@
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('lbc_intro_v1')){document.documentElement.classList.add('lbc-seen');}}catch(e){}</script>
+<div class="lbc-intro" id="lbcIntro" role="presentation">
+  <div class="mk"><span class="l1">Lezkairu</span><span class="l2">Bike Center</span><div class="rule"></div></div>
+  <button class="skip" id="lbcIntroSkip" type="button">Saltar ✕</button>
+</div>
 
 <div class="construction-banner" role="status">
   <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20"/><path d="m4 20 5-9 4 4 3-5 4 10"/><path d="M14 2 9 7"/><path d="m14 2 5 5"/></svg>
@@ -967,6 +991,24 @@
         if(hero)ho.observe(hero);
       }
     }
+  })();
+
+  // Intro de portada: una sola vez por visita, se salta al tocar, respeta "reducir movimiento"
+  (function(){
+    var el=document.getElementById('lbcIntro');
+    if(!el)return;
+    var end=function(){el.classList.add('done');};
+    try{
+      if(sessionStorage.getItem('lbc_intro_v1')){end();return;}
+      sessionStorage.setItem('lbc_intro_v1','1');
+    }catch(e){}
+    if(reduce){end();return;}
+    el.addEventListener('click',end);
+    var sk=document.getElementById('lbcIntroSkip');
+    if(sk)sk.addEventListener('click',function(e){e.stopPropagation();end();});
+    window.addEventListener('keydown',function(e){if(e.key==='Escape')end();},{once:true});
+    window.addEventListener('wheel',end,{once:true,passive:true});
+    window.addEventListener('touchmove',end,{once:true,passive:true});
   })();
 </script>
 </body>
