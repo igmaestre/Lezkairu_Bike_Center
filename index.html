@@ -840,9 +840,22 @@
   }
   (function(){try{var l=localStorage.getItem('lbc_lang');if(l)setLang(l);}catch(e){}})();
 
-  document.getElementById('menuBtn').addEventListener('click',function(){
-    document.getElementById('mainnav').classList.toggle('open');
-  });
+  (function(){
+    var btn=document.getElementById('menuBtn'),nav=document.getElementById('mainnav');
+    if(!btn||!nav)return;
+    btn.setAttribute('aria-expanded','false');
+    function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    function toggle(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();toggle();});
+    /* cerrar al pulsar un enlace del menú */
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener('click',close);});
+    /* cerrar al pulsar fuera */
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)&&!btn.contains(e.target))close();});
+    /* cerrar al hacer scroll */
+    window.addEventListener('scroll',function(){if(nav.classList.contains('open'))close();},{passive:true});
+    /* cerrar con Escape */
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  })();
 
   // Apoyos: pon aquí el número real de respuestas del Google Form cuando quieras actualizarlo
   var GOAL=1000, BASE=0;
@@ -885,23 +898,33 @@
     if(foot)io.observe(foot);
   })();
 
-  /* Técnica: pinchar en una tarjeta muestra/oculta su foto */
+  /* Técnica: pinchar en una tarjeta muestra su foto; se cierra sola (acordeón, clic fuera, salir de la sección) */
   (function(){
-    var cards=document.querySelectorAll('#tecnica .card');
-    Array.prototype.forEach.call(cards,function(c){
-      if(!c.querySelector('.tec-photo'))return;
+    var cards=Array.prototype.slice.call(document.querySelectorAll('#tecnica .card')).filter(function(c){return c.querySelector('.tec-photo');});
+    if(!cards.length)return;
+    function closeAll(except){cards.forEach(function(c){if(c!==except){c.classList.remove('open');c.setAttribute('aria-expanded','false');}});}
+    cards.forEach(function(c){
       c.setAttribute('role','button');
       c.setAttribute('tabindex','0');
       c.setAttribute('aria-expanded','false');
       function toggle(){
-        var open=c.classList.toggle('open');
-        c.setAttribute('aria-expanded',open?'true':'false');
+        var willOpen=!c.classList.contains('open');
+        closeAll(c);
+        c.classList.toggle('open',willOpen);
+        c.setAttribute('aria-expanded',willOpen?'true':'false');
       }
       c.addEventListener('click',toggle);
       c.addEventListener('keydown',function(e){
         if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
       });
     });
+    /* cerrar al pulsar fuera de las tarjetas */
+    document.addEventListener('click',function(e){if(!e.target.closest('#tecnica .card'))closeAll(null);});
+    /* cerrar al salir de la sección con scroll */
+    var sec=document.getElementById('tecnica');
+    if(sec&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)closeAll(null);});},{threshold:0}).observe(sec);
+    }
   })();
 
   var ENTIDAD_FORM_URL='';
