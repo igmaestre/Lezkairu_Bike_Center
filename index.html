@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
   :root{
     --forest:#1f5c3d; --forest-dark:#143d28; --orange:#f2663c; --orange-dark:#d8512b;
@@ -401,7 +402,7 @@
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></div>
         <h3>Bike Park</h3>
-        <p><span data-es>Circuito tipo XC con un anillo perimetral y cuatro bajadas de dificultad creciente, en tierra, madera y piedra. 3,5 km de diversión para todos los niveles.</span><span data-eu>XC motako zirkuitua, ingurubide batekin eta zailtasun gorakorreko lau jaitsierarekin, lurrez, egurrez eta harriz. 3,5 km maila guztietarako.</span></p>
+        <p><span data-es>Circuito tipo XC: anillo perimetral y cuatro bajadas de dificultad creciente (verde a negro), más tres jump lines de saltos encadenados. En tierra, madera y piedra. Más de 5,6 km para todos los niveles.</span><span data-eu>XC motako zirkuitua: ingurubidea eta zailtasun gorakorreko lau jaitsiera (berdetik beltzera), eta hiru jump line kateatutako jauziekin. Lurrez, egurrez eta harriz. 5,6 km baino gehiago.</span></p>
       </div>
       <div class="card">
         <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
@@ -420,10 +421,10 @@
 <!-- DATA STRIP -->
 <section class="strip" style="padding:40px 0">
   <div class="wrap">
-    <div><div class="n">3,5 km</div><div class="l"><span data-es>de circuito</span><span data-eu>zirkuitu</span></div></div>
-    <div><div class="n">4</div><div class="l"><span data-es>senderos de bajada</span><span data-eu>jaitsiera-bidezidor</span></div></div>
-    <div><div class="n">4</div><div class="l"><span data-es>niveles · verde → negro</span><span data-eu>maila · berdea → beltza</span></div></div>
-    <div><div class="n">+ pump track</div><div class="l"><span data-es>bombeo y ritmo</span><span data-eu>ponpaketa eta erritmoa</span></div></div>
+    <div><div class="n">5,6 km</div><div class="l"><span data-es>de red</span><span data-eu>sare</span></div></div>
+    <div><div class="n">4 + 3</div><div class="l"><span data-es>bajadas + jump lines</span><span data-eu>jaitsiera + jump line</span></div></div>
+    <div><div class="n"><span data-es>verde→negro</span><span data-eu>berde→beltz</span></div><div class="l"><span data-es>niveles graduados</span><span data-eu>mailakatuak</span></div></div>
+    <div><div class="n"><span data-es>2 zonas</span><span data-eu>2 gune</span></div><div class="l"><span data-es>pump track · adultos e infantil</span><span data-eu>pump track · helduak eta haurrak</span></div></div>
   </div>
 </section>
 
@@ -493,34 +494,50 @@
   <div class="wrap">
     <div class="sectionhead">
       <span class="eyebrow"><span data-es>El trazado</span><span data-eu>Ibilbidea</span></span>
-      <h2><span data-es>Un anillo y cuatro senderos de bajada</span><span data-eu>Ingurubide bat eta lau jaitsiera-bidezidor</span></h2>
+      <h2><span data-es>El trazado real: anillo, bajadas, jump lines y pump track</span><span data-eu>Benetako ibilbidea: ingurubidea, jaitsierak, jump line-ak eta pump track-a</span></h2>
     </div>
     <div class="map-wrap">
       <div class="map-box">
-        <img src="trazado-plano.jpg" alt="Vista aérea de la ladera Lezkairu-Mendillorri con el anillo perimetral (amarillo) y los cuatro senderos de bajada en color sobre el terreno real" loading="lazy" class="trz-img">
+        <div id="trz-map" style="width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#0c0a07"></div>
         <div class="legend">
-          <span><i style="background:#e7b53c"></i><span data-es>Anillo (fácil)</span><span data-eu>Ingurubidea (erraza)</span></span>
-          <span><i style="background:#3aa655"></i>L1 · <span data-es>Fácil</span><span data-eu>Erraza</span></span>
-          <span><i style="background:#2f7fd1"></i>L2 · <span data-es>Medio</span><span data-eu>Ertaina</span></span>
-          <span><i style="background:#d64545"></i>L3 · <span data-es>Difícil</span><span data-eu>Zaila</span></span>
-          <span><i style="background:#2b2b2b"></i>L4 · Pro</span>
+          <span><i style="background:#e7b53c"></i><span data-es>Anillo</span><span data-eu>Ingurubidea</span></span>
+          <span><i style="background:#3aa655"></i><span data-es>Fácil</span><span data-eu>Erraza</span></span>
+          <span><i style="background:#2f7fd1"></i><span data-es>Medio</span><span data-eu>Ertaina</span></span>
+          <span><i style="background:#d64545"></i><span data-es>Difícil</span><span data-eu>Zaila</span></span>
+          <span><i style="background:#2b2b2b"></i>Pro</span>
+          <span><i style="background:#f2663c"></i><span data-es>Pump track</span><span data-eu>Pump track</span></span>
         </div>
-        <p class="form-note"><span data-es>Trazado del anteproyecto sobre el terreno real (Google Earth): anillo perimetral y cuatro bajadas. El trazado definitivo se ajustará en el proyecto técnico.</span><span data-eu>Aurreproiektuaren ibilbidea benetako lurrean (Google Earth): ingurubidea eta lau jaitsiera. Behin betiko ibilbidea proiektu teknikoan doituko da.</span></p>
+        <p class="form-note"><span data-es>Trazado real sobre ortofoto satélite (fuente: trazado definitivo). Toca cada tramo para centrarlo. Niveles y colores a confirmar en el proyecto técnico.</span><span data-eu>Benetako ibilbidea satelite-ortofotoaren gainean. Ukitu tarte bakoitza zentratzeko. Mailak eta koloreak proiektu teknikoan berretsiko dira.</span></p>
       </div>
       <div>
         <table class="data">
-          <thead><tr><th><span data-es>Tramo</span><span data-eu>Tartea</span></th><th><span data-es>Nivel</span><span data-eu>Maila</span></th><th><span data-es>Long.</span><span data-eu>Luz.</span></th><th><span data-es>Desnivel</span><span data-eu>Desnibela</span></th></tr></thead>
+          <thead><tr><th><span data-es>Tramo</span><span data-eu>Tartea</span></th><th><span data-es>Nivel</span><span data-eu>Maila</span></th><th><span data-es>Long.</span><span data-eu>Luz.</span></th></tr></thead>
           <tbody>
-            <tr><td>Anillo + L0</td><td><span class="pill" style="background:#e7b53c"><span data-es>Fácil</span><span data-eu>Erraza</span></span></td><td>2.100 m</td><td>−81 m</td></tr>
-            <tr><td>L1</td><td><span class="pill" style="background:#3aa655"><span data-es>Fácil</span><span data-eu>Erraza</span></span></td><td>320 m</td><td>−41 m</td></tr>
-            <tr><td>L2</td><td><span class="pill" style="background:#2f7fd1"><span data-es>Medio</span><span data-eu>Ertaina</span></span></td><td>526 m</td><td>−71 m</td></tr>
-            <tr><td>L3</td><td><span class="pill" style="background:#d64545"><span data-es>Difícil</span><span data-eu>Zaila</span></span></td><td>272 m</td><td>−46 m</td></tr>
-            <tr><td>L4</td><td><span class="pill" style="background:#2b2b2b">Pro</span></td><td>343 m</td><td>−47 m</td></tr>
-            <tr class="total"><td colspan="2">Total</td><td>3.561 m</td><td>−286 m</td></tr>
+            <tr><td><span data-es>Anillo</span><span data-eu>Ingurubidea</span></td><td><span class="pill" style="background:#e7b53c"><span data-es>Circuito</span><span data-eu>Zirkuitua</span></span></td><td>2.923 m</td></tr>
+            <tr><td><span data-es>Bajada 1</span><span data-eu>1. jaitsiera</span></td><td><span class="pill" style="background:#3aa655"><span data-es>Fácil</span><span data-eu>Erraza</span></span></td><td>770 m</td></tr>
+            <tr><td><span data-es>Bajada 2</span><span data-eu>2. jaitsiera</span></td><td><span class="pill" style="background:#2f7fd1"><span data-es>Medio</span><span data-eu>Ertaina</span></span></td><td>1.122 m</td></tr>
+            <tr><td><span data-es>Bajada 3</span><span data-eu>3. jaitsiera</span></td><td><span class="pill" style="background:#d64545"><span data-es>Difícil</span><span data-eu>Zaila</span></span></td><td>339 m</td></tr>
+            <tr><td><span data-es>Bajada 4</span><span data-eu>4. jaitsiera</span></td><td><span class="pill" style="background:#2b2b2b">Pro</span></td><td>267 m</td></tr>
+            <tr><td>3× Jump line</td><td><span class="pill" style="background:#3aa655">V</span> <span class="pill" style="background:#d64545">R</span> <span class="pill" style="background:#2b2b2b">N</span></td><td>~235 m</td></tr>
+            <tr class="total"><td colspan="2"><span data-es>Red total</span><span data-eu>Sare osoa</span></td><td>~5,66 km</td></tr>
           </tbody>
         </table>
-        <p class="form-note"><span data-es>Pump track previsto en la zona llana junto al frontón y el campo de fútbol (ubicación a confirmar).</span><span data-eu>Pump track-a frontoiaren eta futbol-zelaiaren ondoko zati launean aurreikusita (kokapena berrestekoa).</span></p>
-        <p class="form-note"><span data-es><strong>Circuito XC graduado por colores:</strong> el anillo y las bajadas sirven a familias, escuela y federados. Encadenados, forman una vuelta de competición (~3–3,5 km, +135–145 m) para la Open Navarra.</span><span data-eu><strong>Koloreka mailakatutako XC zirkuitua:</strong> ingurubideak eta jaitsierek familia, eskola eta federatuentzat balio dute. Kateatuta, lehiaketa-bira bat osatzen dute Open Navarrarentzat.</span></p>
+        <p class="form-note"><span data-es><strong>Jump lines:</strong> tres líneas de saltos encadenados (tabletops y dobles) que crecen en tamaño, del verde al negro, para progresar volando con seguridad.</span><span data-eu><strong>Jump line-ak:</strong> kateatutako jauzien hiru lerro, tamainaz handituz, berdetik beltzera, seguru hegan progresatzeko.</span></p>
+        <p class="form-note"><span data-es><strong>Pump track en dos zonas</strong> dentro de una parcela de 4.236 m²: adultos (~1.200 m²) e infantil (~400 m²). Para referencia, el pump track de Trinitarios (Pamplona) tiene una pista de 1.378 m².</span><span data-eu><strong>Pump track bi gunetan</strong> 4.236 m²-ko lursailean: helduak (~1.200 m²) eta haurrak (~400 m²). Erreferentzia: Trinitarioseko pump track-ak 1.378 m²-ko pista du.</span></p>
+        <p class="form-note"><span data-es>Desnivel de cada tramo en ajuste con el proyecto técnico (LiDAR).</span><span data-eu>Tarte bakoitzaren desnibela proiektu teknikoan doitzen (LiDAR).</span></p>
+      </div>
+    </div>
+
+    <div class="jl-block" style="margin-top:34px">
+      <div class="sectionhead" style="margin-bottom:16px">
+        <span class="eyebrow"><span data-es>Jump Lines</span><span data-eu>Jump Line-ak</span></span>
+        <h3 style="font-family:var(--font-display);font-size:clamp(22px,3vw,30px);margin:.2em 0"><span data-es>Saltos encadenados que crecen</span><span data-eu>Kateatutako jauziak, gero eta handiagoak</span></h3>
+        <p class="lead"><span data-es>Tres líneas de saltos seguidos —tabletops y dobles— que van ganando altura y tamaño, del verde al negro. Para aprender a volar y progresar con seguridad.</span><span data-eu>Hiru lerro jauzi kateatuekin —tabletop eta double— altuera eta tamaina irabaziz, berdetik beltzera. Hegan ikasteko eta seguru progresatzeko.</span></p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+        <figure style="margin:0"><div class="photo-hole" style="aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);position:relative"><span class="pill" style="position:absolute;top:10px;left:10px;background:#3aa655">Verde</span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17l5-6 4 3 4-6 5 9"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span style="font-weight:600;font-size:14px"><span data-es>Foto próximamente</span><span data-eu>Argazkia laster</span></span><span style="font-size:11.5px"><span data-es>(se añadirá la fuente en la imagen)</span><span data-eu>(iturria irudian jarriko da)</span></span></div><figcaption class="form-note" style="margin-top:8px"><strong>Verde</strong> · <span data-es>Fácil · saltos pequeños y rodables</span><span data-eu>Erraza · jauzi txiki eta errodagarriak</span></figcaption></figure>
+        <figure style="margin:0"><div class="photo-hole" style="aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);position:relative"><span class="pill" style="position:absolute;top:10px;left:10px;background:#d64545">Roja</span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17l5-6 4 3 4-6 5 9"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span style="font-weight:600;font-size:14px"><span data-es>Foto próximamente</span><span data-eu>Argazkia laster</span></span><span style="font-size:11.5px"><span data-es>(se añadirá la fuente en la imagen)</span><span data-eu>(iturria irudian jarriko da)</span></span></div><figcaption class="form-note" style="margin-top:8px"><strong>Roja</strong> · <span data-es>Media · tablas más grandes</span><span data-eu>Ertaina · taula handiagoak</span></figcaption></figure>
+        <figure style="margin:0"><div class="photo-hole" style="aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);position:relative"><span class="pill" style="position:absolute;top:10px;left:10px;background:#2b2b2b">Negra</span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17l5-6 4 3 4-6 5 9"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span style="font-weight:600;font-size:14px"><span data-es>Foto próximamente</span><span data-eu>Argazkia laster</span></span><span style="font-size:11.5px"><span data-es>(se añadirá la fuente en la imagen)</span><span data-eu>(iturria irudian jarriko da)</span></span></div><figcaption class="form-note" style="margin-top:8px"><strong>Negra</strong> · <span data-es>Difícil · saltos grandes y dobles</span><span data-eu>Zaila · jauzi handiak eta double-ak</span></figcaption></figure>
       </div>
     </div>
 
@@ -1038,6 +1055,32 @@
     window.addEventListener('wheel',end,{once:true,passive:true});
     window.addEventListener('touchmove',end,{once:true,passive:true});
   })();
+</script>
+<script type="application/json" id="trz-data">{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"label":"Anillo","color":"#e7b53c","kind":"circuit","diff":"Circuito","len":2923,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6225536,42.8077636],[-1.6229453,42.8080706],[-1.6231579,42.8083241],[-1.6235877,42.8087201],[-1.6237071,42.8089334],[-1.6236703,42.8090441],[-1.6234768,42.809046],[-1.6232554,42.8090042],[-1.6231143,42.8091008],[-1.6231655,42.8093349],[-1.6233379,42.8095379],[-1.6232349,42.8096092],[-1.6230205,42.8095802],[-1.6228372,42.8095229],[-1.6228325,42.8096882],[-1.6229982,42.8098189],[-1.6232283,42.809978],[-1.6235525,42.8103557],[-1.6237257,42.8104173],[-1.623862,42.8103644],[-1.6238475,42.8102287],[-1.6237929,42.8100366],[-1.6237326,42.809756],[-1.6237864,42.8094966],[-1.6239234,42.8093949],[-1.6240705,42.809383],[-1.6243348,42.8094343],[-1.6244882,42.8095117],[-1.6246648,42.8096578],[-1.6247847,42.8098357],[-1.6248715,42.8099924],[-1.625,42.8102112],[-1.6250686,42.8104525],[-1.625064,42.8106585],[-1.625004,42.8108164],[-1.6249333,42.8109503],[-1.6248273,42.8110661],[-1.6246595,42.8112016],[-1.6245214,42.8113214],[-1.6242953,42.811418],[-1.6240892,42.8113971],[-1.6238901,42.8113401],[-1.6237326,42.8113633],[-1.6235944,42.8114661],[-1.6235526,42.8115679],[-1.6233057,42.811701],[-1.6230028,42.811775],[-1.6227891,42.8117952],[-1.6224878,42.8118423],[-1.6219395,42.8118247],[-1.6214202,42.8117355],[-1.6213584,42.8116266],[-1.6215655,42.8115374],[-1.6217451,42.8114891],[-1.6219516,42.8114444],[-1.6221072,42.8113728],[-1.6224615,42.8113441],[-1.6227392,42.8113204],[-1.6228508,42.8112801],[-1.622916,42.8112214],[-1.6228569,42.8111676],[-1.6227219,42.8111539],[-1.6224903,42.811132],[-1.6222867,42.811132],[-1.6220233,42.8111111],[-1.6216822,42.8110555],[-1.6216656,42.8109636],[-1.6219804,42.8109714],[-1.622237,42.8109708],[-1.6224584,42.810894],[-1.6226555,42.8109404],[-1.6229219,42.8109642],[-1.623128,42.8109539],[-1.6232526,42.810835],[-1.6233166,42.810683],[-1.6233478,42.8105334],[-1.6233336,42.8103987],[-1.6232442,42.8103045],[-1.6230781,42.8102265],[-1.6230444,42.8102221],[-1.622782,42.8100408],[-1.622667,42.8099331],[-1.622546,42.8098353],[-1.6224507,42.8097458],[-1.6223258,42.809642],[-1.6220912,42.8094958],[-1.6217763,42.8094053],[-1.6215907,42.8093547],[-1.6213943,42.8093072],[-1.621225,42.8092611],[-1.6210415,42.8092213],[-1.6207956,42.8091205],[-1.6205619,42.8089814],[-1.6204353,42.8088961],[-1.6201713,42.8088136],[-1.6198647,42.8086572],[-1.6196584,42.8085122],[-1.6194581,42.8083851],[-1.6193165,42.8082536],[-1.619295,42.8082472],[-1.61912,42.8081218],[-1.6189281,42.8080306],[-1.618827,42.807904],[-1.6188066,42.8078904],[-1.6186808,42.8078108],[-1.6185677,42.8077105],[-1.6184848,42.8076532],[-1.6185301,42.8075816],[-1.6186415,42.8074907],[-1.6187412,42.8074404],[-1.6188904,42.8074649],[-1.6190236,42.8075136],[-1.6192006,42.807587],[-1.619446,42.8076617],[-1.6196164,42.8076748],[-1.6195365,42.807584],[-1.6194766,42.8075359],[-1.619444,42.8075126],[-1.619399,42.8074816],[-1.6193853,42.807474],[-1.6193157,42.8074252],[-1.6192138,42.8073218],[-1.6191961,42.8072512],[-1.6192758,42.8072412],[-1.6194225,42.8072744],[-1.6197415,42.8074379],[-1.6198923,42.8074883],[-1.6200048,42.8075],[-1.6199634,42.8074368],[-1.6197807,42.8073136],[-1.6196589,42.807238],[-1.6195668,42.8071483],[-1.6195694,42.8070845],[-1.6196462,42.8070945],[-1.619886,42.8072169],[-1.6201319,42.8073303],[-1.6203329,42.8074097],[-1.6204134,42.8074234],[-1.6204468,42.807353],[-1.6203972,42.8072874],[-1.6202733,42.8071952],[-1.6200593,42.8070211],[-1.6199225,42.8068629],[-1.619841,42.8067152],[-1.6199028,42.8065851],[-1.6199997,42.8065267],[-1.6201175,42.8065262],[-1.6202436,42.8065989],[-1.6203034,42.8065832],[-1.6203075,42.8065169],[-1.6202138,42.8063821],[-1.620194,42.8062906],[-1.6202714,42.8062575],[-1.6204217,42.8063255],[-1.6206104,42.8064509],[-1.6209755,42.8067108],[-1.621372,42.8069774],[-1.6217089,42.8071964],[-1.6220628,42.8074845],[-1.6225536,42.8077636]]}},{"type":"Feature","properties":{"label":"Bajada 1","color":"#3aa655","kind":"descent","diff":"F\u00e1cil","len":770,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6199262,42.8086723],[-1.6194472,42.8079457],[-1.6202222,42.8081953],[-1.6200906,42.8076342],[-1.6209231,42.8080313],[-1.6205628,42.8075563],[-1.6213107,42.8078628],[-1.6207241,42.8072194],[-1.6211047,42.8073386],[-1.6208414,42.8070612],[-1.62143,42.807325],[-1.6210405,42.8069397],[-1.621774,42.8072608]]}},{"type":"Feature","properties":{"label":"Bajada 2","color":"#2f7fd1","kind":"descent","diff":"Medio","len":1122,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6210062,42.8091863],[-1.6206059,42.808671],[-1.6212605,42.808902],[-1.6208598,42.8084809],[-1.6213561,42.8087147],[-1.6211489,42.8083654],[-1.6216306,42.8085238],[-1.621473,42.8082269],[-1.6218396,42.8082212],[-1.622014,42.8083753],[-1.6221664,42.8086814],[-1.6218841,42.808592],[-1.6219629,42.8087642],[-1.6217529,42.8087271],[-1.6219442,42.8089633],[-1.6216454,42.80887],[-1.6217769,42.8090761],[-1.6219097,42.8092197],[-1.6221784,42.809385],[-1.6220479,42.8090499],[-1.6224314,42.8092519],[-1.6222415,42.8089917],[-1.6227063,42.8091371],[-1.6222874,42.8087228],[-1.6225057,42.8087659],[-1.6222699,42.8084433],[-1.6229058,42.8087323],[-1.6226095,42.8083157],[-1.6229371,42.8084248],[-1.6226789,42.8080838],[-1.6230715,42.8082206]]}},{"type":"Feature","properties":{"label":"Bajada 3","color":"#d64545","kind":"descent","diff":"Dif\u00edcil","len":339,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6233136,42.8107119],[-1.6232685,42.8109906],[-1.6234493,42.810888],[-1.6234497,42.8110549],[-1.6236778,42.8108761],[-1.6236198,42.8111172],[-1.6238744,42.8109527],[-1.6238344,42.8112037],[-1.6241989,42.8110276],[-1.624099,42.8113162],[-1.6243879,42.811136],[-1.624268,42.8113367],[-1.624503,42.8112261],[-1.6244656,42.8113486]]}},{"type":"Feature","properties":{"label":"Bajada 4","color":"#2b2b2b","kind":"descent","diff":"Pro","len":267,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6233581,42.8106484],[-1.6236115,42.8105335],[-1.6236848,42.8106649],[-1.623765,42.8105942],[-1.6238491,42.8106939],[-1.6240145,42.81047],[-1.6241286,42.8106474],[-1.624235,42.810436],[-1.6243748,42.8105984],[-1.624461,42.8104845],[-1.6245342,42.8106412],[-1.6247149,42.8105077],[-1.6248216,42.8106577],[-1.6249608,42.8105418],[-1.625028,42.8106867]]}},{"type":"Feature","properties":{"label":"Jump Line 1","color":"#3aa655","kind":"jump","diff":"F\u00e1cil","len":80,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6237551,42.8087479],[-1.6244897,42.8082739]]}},{"type":"Feature","properties":{"label":"Jump Line 2","color":"#d64545","kind":"jump","diff":"Media","len":78,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.6238299,42.8087929],[-1.6245449,42.8083275]]}},{"type":"Feature","properties":{"label":"Jump Line 3","color":"#2b2b2b","kind":"jump","diff":"Dif\u00edcil","len":77,"area":null},"geometry":{"type":"LineString","coordinates":[[-1.623898,42.8088446],[-1.6246026,42.8083863]]}},{"type":"Feature","properties":{"label":"Pump \u00b7 Adultos","color":"#f2663c","kind":"pumptrack","diff":"Avanzada","len":null,"area":1216},"geometry":{"type":"Polygon","coordinates":[[[-1.62503077344,42.80887440480001],[-1.6248044008,42.808667008],[-1.6244143188,42.808906312999994],[-1.62463794584,42.8091095628],[-1.62503077344,42.80887440480001]]]}},{"type":"Feature","properties":{"label":"Pump \u00b7 Infantil","color":"#e7b53c","kind":"pumptrack","diff":"Infantil","len":null,"area":411},"geometry":{"type":"Polygon","coordinates":[[[-1.62478698752,42.808651054399995],[-1.6246520346000002,42.808527414],[-1.6244332118,42.808663868249994],[-1.6245672421600001,42.8087861152],[-1.62478698752,42.808651054399995]]]}}]}</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('trz-map'); if(!el||!window.L) return;
+  var data=JSON.parse(document.getElementById('trz-data').textContent);
+  var center=[42.80905, -1.621777];
+  var map=L.map('trz-map',{zoomControl:true,scrollWheelZoom:false}).setView(center,16);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,attribution:'Esri'}).addTo(map);
+  var layers={}, all=L.latLngBounds([]);
+  function co(f){return f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates;}
+  data.features.forEach(function(f){
+    var ll=co(f).map(function(c){return [c[1],c[0]];}); var p=f.properties; var g;
+    if(p.kind==='pumptrack'){ g=L.polygon(ll,{color:p.color,weight:2.5,fillColor:p.color,fillOpacity:.4}); }
+    else {
+      var cas=L.polyline(ll,{color:'#fff',weight:p.kind==='jump'?6:7,opacity:.9});
+      var ln=L.polyline(ll,{color:p.color,weight:p.kind==='jump'?3.5:4,opacity:1,dashArray:p.kind==='jump'?'1,7':null});
+      g=L.layerGroup([cas,ln]);
+    }
+    g.addTo(map); layers[p.label]=L.latLngBounds(ll);
+    g.on('click',function(){ map.fitBounds(layers[p.label],{padding:[30,30],maxZoom:19}); });
+    ll.forEach(function(c){all.extend(c);});
+  });
+  map.fitBounds(all,{padding:[20,20]});
+})();
 </script>
 </body>
 </html>
