@@ -417,6 +417,8 @@
   .video-slot .ic{width:56px;height:56px;color:#ffc9b6}
   .video-slot .vs-title{font-family:var(--font-display);font-weight:800;font-size:1.4rem;color:#fff;text-transform:uppercase;letter-spacing:.02em}
   .video-slot .vs-sub{font-size:.85rem;color:#cfe0d5;max-width:34ch}
+  .video-figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1)}
+  .video-player{display:block;width:100%;aspect-ratio:16/9;background:#0b1510;object-fit:cover}
   .video-aside h3{color:#fff}
   .video-aside p{color:#cfe0d5;font-size:.95rem}
   .video-aside .form-note{color:#bcd0bf;font-size:.8rem;margin-top:10px}
@@ -449,7 +451,7 @@
     .jl-card figcaption{font-size:.8rem;margin-top:6px}
     #jumps .form-note{margin-top:8px;font-size:.76rem}
     #trz-map{height:36svh;min-height:210px}
-    .video-slot{aspect-ratio:16/10}
+    .video-player{aspect-ratio:16/9}
   }
 
 </style>
@@ -679,15 +681,13 @@
       <h2><span data-es>Un recorrido 3D del circuito, para verlo antes de rodarlo</span><span data-eu>Zirkuituaren 3D ibilbidea, errodatu aurretik ikusteko</span></h2>
     </div>
     <div class="video-wrap">
-      <figure class="video-slot rev d1" aria-label="Vídeo del trazado, próximamente">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-        <span class="vs-title"><span data-es>Vídeo en preparación</span><span data-eu>Bideoa prestatzen</span></span>
-        <span class="vs-sub"><span data-es>Recorrido 3D del anillo y las bajadas · próximamente</span><span data-eu>Ingurubidearen eta jaitsieren 3D ibilbidea · laster</span></span>
+      <figure class="video-figure rev d1">
+        <video class="video-player" id="trazadoVideo" poster="flyover-trazado-poster.jpg" controls playsinline preload="none" aria-label="Recorrido 3D del circuito"></video>
       </figure>
       <div class="video-aside rev d2">
         <h3><span data-es>El circuito entero, de un vistazo</span><span data-eu>Zirkuitu osoa, begi-kolpe batean</span></h3>
-        <p><span data-es>Estamos preparando un vídeo que recorre en 3D el anillo, las cuatro bajadas y las jump lines sobre el terreno real, para que cualquiera entienda el proyecto de un vistazo.</span><span data-eu>3D bideo bat prestatzen ari gara, ingurubidea, lau jaitsierak eta jump line-ak benetako lurraren gainean erakusten dituena, edonork proiektua begiralditan uler dezan.</span></p>
-        <p class="form-note"><span data-es>Aquí se integrará el vídeo cuando esté listo.</span><span data-eu>Bideoa prest dagoenean hemen txertatuko da.</span></p>
+        <p><span data-es>Un recorrido 3D sobre ortofoto satélite real: primero el anillo y después las cuatro bajadas, cada tramo coloreado por nivel de dificultad. En pantalla van la distancia y el desnivel acumulado, en subida (+) y en bajada (−), para que cualquiera entienda el proyecto de un vistazo.</span><span data-eu>3D ibilbidea benetako satelite-ortofotoaren gainean: lehenik ingurubidea eta gero lau jaitsierak, tarte bakoitza zailtasun-mailaren arabera koloreztatuta. Pantailan distantzia eta desnibel metatua ageri dira, igoeran (+) eta jaitsieran (−), edonork proiektua begiralditan uler dezan.</span></p>
+        <p class="form-note"><span data-es>Distancias y desniveles calculados sobre modelo de elevación (DEM); los valores definitivos se confirmarán en el proyecto técnico con datos LiDAR. El circuito aún no está construido.</span><span data-eu>Distantziak eta desnibelak altuera-eredu baten gainean (DEM) kalkulatuak; behin betiko balioak proiektu teknikoan berretsiko dira LiDAR datuekin. Zirkuitua oraindik ez dago eraikita.</span></p>
       </div>
     </div>
   </div>
@@ -1171,6 +1171,19 @@
         if(hero)ho.observe(hero);
       }
     }
+  })();
+  // Vídeo del trazado (CH6): carga la fuente solo al acercarse a la sección
+  (function(){
+    var tv=document.getElementById('trazadoVideo');
+    if(!tv)return;
+    var smallV=window.matchMedia('(max-width:760px)').matches;
+    function loadSrc(){ if(tv.src)return; tv.src=smallV?'flyover-trazado-mobile.mp4':'flyover-trazado.mp4'; tv.load(); }
+    if('IntersectionObserver' in window){
+      var vo=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ loadSrc(); vo.disconnect(); } });
+      },{rootMargin:'400px 0px'});
+      vo.observe(tv);
+    } else { loadSrc(); }
   })();
 
   // Intro de portada: una sola vez por visita, se salta al tocar, respeta "reducir movimiento"
