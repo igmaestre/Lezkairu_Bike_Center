@@ -193,13 +193,18 @@
   .pcount{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-weight:600}
   .field{margin-top:14px}
   .field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
-  .field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+  .field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+  .field textarea{resize:vertical;min-height:52px}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--forest);outline-offset:1px;border-color:var(--forest)}
+  .field label em{font-weight:500;color:var(--muted);font-style:normal}
   .field.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:560px){.field.row{grid-template-columns:1fr}}
   .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.84rem;color:var(--muted)}
   .consent input{margin-top:4px}
   .form-note{font-size:.78rem;color:var(--muted);margin-top:12px}
-  .ok-msg{display:none;background:#e7f5ec;border:1px solid #bfe4cd;color:#1d6b3b;padding:14px;border-radius:12px;margin-top:14px;font-weight:600}
+  .ok-msg{display:none;background:#e7f5ec;border:1px solid #bfe4cd;color:#1d6b3b;padding:16px 18px;border-radius:12px;margin-top:4px;font-weight:600;line-height:1.4}
+  .err-msg{display:none;color:#b3261e;font-size:.85rem;font-weight:600;margin-top:12px}
+  #signSubmit[disabled]{opacity:.65;cursor:default}
 
   /* SPONSORS */
   .lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
@@ -805,11 +810,37 @@
       <div class="pcount"><span><b id="count2">0</b> <span data-es>firmas</span><span data-eu>sinadura</span></span><span><span data-es>meta</span><span data-eu>helburua</span> 1.000</span></div>
       <div class="progress"><i id="bar"></i></div>
       <p style="margin:16px 0 4px;font-weight:600"><span data-es>Son 30 segundos: nombre, código postal y email. Y si quieres, déjanos tu idea para el Bike Center. Cada firma nos acerca al Ayuntamiento.</span><span data-eu>30 segundo baino ez: izena, posta-kodea eta emaila. Eta nahi baduzu, utzi zure ideia Bike Centerrerako. Sinadura bakoitzak Udalera hurbiltzen gaitu.</span></p>
-      <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/viewform" target="_blank" rel="noopener" style="flex:1 1 auto"><span data-es>Firmar ahora</span><span data-eu>Sinatu orain</span></a>
-        <a class="btn btn-outline" id="shareBtn" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> <span data-es>Compartir</span><span data-eu>Partekatu</span></a>
-      </div>
-      <p class="form-note"><span data-es>El formulario se abre en una página segura de Google. Tus datos se usan solo para esta campaña y no se ceden a terceros.</span><span data-eu>Formularioa Google-ren orri seguru batean irekitzen da. Zure datuak kanpaina honetarako soilik erabiltzen dira eta ez zaizkie hirugarrenei lagatzen.</span></p>
+      <form id="signForm" novalidate>
+        <div class="field">
+          <label for="f_nombre"><span data-es>Nombre y apellidos</span><span data-eu>Izen-abizenak</span></label>
+          <input id="f_nombre" name="entry.2048594448" type="text" autocomplete="name" required>
+        </div>
+        <div class="field row">
+          <div>
+            <label for="f_cp"><span data-es>Código postal</span><span data-eu>Posta-kodea</span></label>
+            <input id="f_cp" name="entry.985528866" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required>
+          </div>
+          <div>
+            <label for="f_email">Email</label>
+            <input id="f_email" name="entry.82895481" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f_idea"><span data-es>¿Qué te gustaría encontrar en el Bike Center? <em>(opcional)</em></span><span data-eu>Zer gustatuko litzaizuke Bike Centerrean aurkitzea? <em>(aukerakoa)</em></span></label>
+          <textarea id="f_idea" name="entry.2064016422" rows="2"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="f_consent" required>
+          <span data-es>Acepto que mis datos (nombre, código postal y email) se usen solo para esta campaña vecinal y para presentar la propuesta al Ayuntamiento de Pamplona. No se ceden a terceros.</span><span data-eu>Onartzen dut nire datuak (izena, posta-kodea eta emaila) auzo-kanpaina honetarako eta proposamena Iruñeko Udalari aurkezteko soilik erabiltzea. Ez zaizkie hirugarrenei lagatzen.</span>
+        </label>
+        <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary" id="signSubmit" style="flex:1 1 auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span data-es>Firmar ahora</span><span data-eu>Sinatu orain</span></button>
+          <a class="btn btn-outline" id="shareBtn" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> <span data-es>Compartir</span><span data-eu>Partekatu</span></a>
+        </div>
+        <p class="err-msg" id="signErr"><span data-es>No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.</span><span data-eu>Ezin izan da bidali. Egiaztatu konexioa eta saiatu berriro.</span></p>
+        <p class="form-note"><span data-es>Responsable: equipo vecinal Lezkairu Bike Center. Finalidad: sumar apoyos para presentarlos al Ayuntamiento de Pamplona. Tus datos no se comparten con terceros; para borrar tu firma, escribe a <a href="mailto:lezkairubikecenter@gmail.com">lezkairubikecenter@gmail.com</a>.</span><span data-eu>Arduraduna: Lezkairu Bike Center auzo-taldea. Helburua: babesak batzea Iruñeko Udalari aurkezteko. Zure datuak ez dira hirugarrenekin partekatzen; sinadura ezabatzeko, idatzi hona: <a href="mailto:lezkairubikecenter@gmail.com">lezkairubikecenter@gmail.com</a>.</span></p>
+      </form>
+      <div class="ok-msg" id="signOk" role="status"><span data-es>¡Gracias por firmar! 🎉 Tu apoyo ya cuenta. Compártelo con quien quieras para que lleguemos a las 1.000 firmas.</span><span data-eu>Eskerrik asko sinatzeagatik! 🎉 Zure babesak balio du. Partekatu nahi duzunarekin 1.000 sinadurara iristeko.</span></div>
     </div>
   </div>
 </section>
@@ -974,7 +1005,7 @@
   </div>
 </footer>
 
-<a class="mobile-sign hide" id="mobileSign" href="https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/viewform" target="_blank" rel="noopener" aria-label="Firmar mi apoyo al proyecto">
+<a class="mobile-sign hide" id="mobileSign" href="#apoya" aria-label="Firmar mi apoyo al proyecto">
   <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
   <span data-es>Firmar ahora</span><span data-eu>Sinatu orain</span>
 </a>
@@ -1006,12 +1037,14 @@
   })();
 
   // Apoyos: pon aquí el número real de respuestas del Google Form cuando quieras actualizarlo
-  var GOAL=1000, BASE=0;
+  var GOAL=1000, BASE=0, myVote=0, baseAtVote=-1;
   // Apoyos en vivo: pega entre las comillas el enlace CSV publicado de la pestaña "Público" del Sheet del formulario.
   // Vacío = el contador se queda en el número fijo de BASE.
   var COUNT_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSSAdxcG1qFZHUCBOZrO-ougehXoRHaDFK-GCRzNmjncGwvV913HFCYtX1gdywhPZbhQCXyMh_-4Qv8/pub?gid=1399859583&single=true&output=csv';
   function render(){
+    /* Muestra +1 en cuanto firmas, hasta que el Sheet publicado refleje tu firma */
     var c=BASE;
+    if(myVote && BASE<=baseAtVote) c=BASE+1;
     document.getElementById('heroCount').textContent=c.toLocaleString('es-ES');
     document.getElementById('count2').textContent=c.toLocaleString('es-ES');
     var pct=Math.min(100,Math.round(c/GOAL*100));
@@ -1099,6 +1132,33 @@
     if(navigator.share){navigator.share(shareData).catch(function(){});}
     else{window.open('https://www.instagram.com/lezkairubikecenter/','_blank');}
   });
+
+  /* Firma incrustada: envía al mismo formulario de Google (misma hoja, mismo contador) sin salir de la web */
+  (function(){
+    var form=document.getElementById('signForm');
+    if(!form)return;
+    var ACTION='https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/formResponse';
+    var FIELDS=['entry.2048594448','entry.985528866','entry.82895481','entry.2064016422'];
+    var btn=document.getElementById('signSubmit'), err=document.getElementById('signErr'), ok=document.getElementById('signOk');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      err.style.display='none';
+      if(!form.reportValidity())return;
+      btn.disabled=true;
+      var body=new URLSearchParams();
+      FIELDS.forEach(function(n){var el=form.querySelector('[name="'+n+'"]');if(el&&el.value.trim())body.append(n,el.value.trim());});
+      var finish=function(){
+        baseAtVote=BASE; myVote=1; render();
+        form.style.display='none';
+        ok.style.display='block';
+        try{ok.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){ }
+      };
+      if(window.LBC_DEMO){setTimeout(finish,500);return;}
+      fetch(ACTION,{method:'POST',mode:'no-cors',body:body}).then(finish).catch(function(){
+        btn.disabled=false; err.style.display='block';
+      });
+    });
+  })();
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
