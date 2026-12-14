@@ -1140,13 +1140,18 @@
     var ACTION='https://docs.google.com/forms/d/e/1FAIpQLSdNdbGROjj5Ds0n6JeNXzgWLBfFgoHB_SrChsiQ7QJLbcHNQg/formResponse';
     var FIELDS=['entry.2048594448','entry.985528866','entry.82895481','entry.2064016422'];
     var btn=document.getElementById('signSubmit'), err=document.getElementById('signErr'), ok=document.getElementById('signOk');
+    var EMAIL='entry.82895481';
+    /* iframe persistente: su carga inicial (about:blank) ocurre ahora, al cargar la página,
+       así que la ÚNICA carga que veremos al enviar será la respuesta de Google. */
+    var sink=document.createElement('iframe');
+    sink.name='lbcSink';sink.style.display='none';sink.setAttribute('aria-hidden','true');
+    document.body.appendChild(sink);
+    function fail(){btn.disabled=false;err.style.display='block';}
     form.addEventListener('submit',function(e){
       e.preventDefault();
       err.style.display='none';
       if(!form.reportValidity())return;
       btn.disabled=true;
-      var body=new URLSearchParams();
-      FIELDS.forEach(function(n){var el=form.querySelector('[name="'+n+'"]');if(el&&el.value.trim())body.append(n,el.value.trim());});
       var finish=function(){
         baseAtVote=BASE; myVote=1; render();
         form.style.display='none';
@@ -1154,9 +1159,25 @@
         try{ok.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){ }
       };
       if(window.LBC_DEMO){setTimeout(finish,500);return;}
-      fetch(ACTION,{method:'POST',mode:'no-cors',body:body}).then(finish).catch(function(){
-        btn.disabled=false; err.style.display='block';
-      });
+      if(navigator.onLine===false){fail();return;} /* sin conexión: no demos la firma por hecha */
+      /* Envío nativo (form+iframe oculto): la vía más fiable para que Google Forms registre
+         la respuesta desde una web propia. Solo confirmamos al firmante cuando el iframe
+         carga la respuesta de Google; si no llega, lo tratamos como error (no falso "gracias"). */
+      var gf=document.createElement('form');
+      gf.action=ACTION;gf.method='POST';gf.target='lbcSink';gf.style.display='none';
+      var add=function(n,v){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;gf.appendChild(i);};
+      var email='';
+      FIELDS.forEach(function(n){var el=form.querySelector('[name="'+n+'"]');if(el&&el.value.trim()){add(n,el.value.trim());if(n===EMAIL)email=el.value.trim();}});
+      if(email)add('emailAddress',email); /* por si el formulario está configurado para recopilar el correo */
+      add('fvv','1');add('pageHistory','0');add('submissionTimestamp','-1');
+      document.body.appendChild(gf);
+      var settled=false;
+      function cleanup(){sink.removeEventListener('load',onLoad);clearTimeout(timer);try{gf.parentNode.removeChild(gf);}catch(_){ }}
+      function onLoad(){if(settled)return;settled=true;cleanup();finish();}          /* Google respondió = enviado */
+      function onTimeout(){if(settled)return;settled=true;cleanup();fail();}          /* ni carga ni respuesta: error */
+      sink.addEventListener('load',onLoad);
+      var timer=setTimeout(onTimeout,12000);
+      try{gf.submit();}catch(_){settled=true;cleanup();fail();}
     });
   })();
 
