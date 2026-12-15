@@ -227,6 +227,11 @@
   .logo-cta .btn{flex:0 0 auto}
   .logo-cta-alt{margin-top:10px;font-size:.9rem;color:var(--muted)}
   .logo-cta-alt a{color:var(--forest);font-weight:600;text-decoration:underline}
+  .entidad-cta{margin-top:26px;background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+  .entidad-cta h3{font-size:1.25rem;margin-bottom:8px}
+  .entidad-cta p{color:var(--muted);font-size:.95rem;max-width:66ch}
+  .entidad-embed{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
+  .entidad-embed iframe{display:block;width:100%;border:0;border-radius:12px;min-height:520px}
   .ideas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px;margin-top:8px}
   .idea{background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,box-shadow .18s ease}
   .idea:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,92,61,.1)}
@@ -860,15 +865,16 @@
       <div class="slot"><span data-es>Tu comercio aquí</span><span data-eu>Zure denda hemen</span></div>
       <div class="slot">+</div>
     </div>
-    <div class="logo-cta">
-      <div>
-        <h3><span data-es>¿Quieres apoyar la iniciativa? ¡Envíanos tu logo!</span><span data-eu>Ekimena babestu nahi duzu? Bidali zure logoa!</span></h3>
-        <p><span data-es>Clubes, escuelas, APYMAs, comercios y marcas: sube el <strong>archivo de tu logo</strong> (PNG o SVG), el <strong>nombre</strong> de tu entidad y un <strong>email</strong> de contacto. Lo revisamos y lo sumamos a este muro de apoyos.</span><span data-eu>Klubak, eskolak, guraso-elkarteak, dendak eta markak: igo zure <strong>logoaren fitxategia</strong> (PNG edo SVG), zure erakundearen <strong>izena</strong> eta harremanetarako <strong>emaila</strong>. Berrikusi eta babesen horma honetara gehituko dugu.</span></p>
-        <p class="logo-cta-alt"><span data-es>¿Prefieres hacerlo por email? Escríbenos a </span><span data-eu>Nahiago duzu emailez? Idatzi hona: </span><a href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AEmail%20de%20contacto%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias.">lezkairubikecenter@gmail.com</a></p>
-      </div>
-      <a class="btn btn-primary" id="entidadFormBtn" href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AEmail%20de%20contacto%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> <span class="entidad-btn-label" data-es>Suma tu entidad</span><span class="entidad-btn-label" data-eu>Batu zure erakundea</span></a>
+    <div class="entidad-cta">
+      <h3><span data-es>¿Quieres apoyar la iniciativa? Envíanos tu logo</span><span data-eu>Ekimena babestu nahi duzu? Bidali zure logoa</span></h3>
+      <p><span data-es>Clubes, escuelas, APYMAs, comercios y marcas: rellena el formulario con el <strong>nombre</strong> de tu entidad, un <strong>email</strong> de contacto, tus <strong>comentarios</strong> y <strong>sube tu logo</strong> (PNG o SVG). Marca la casilla de autorización y nuestro equipo lo revisa y lo publica en este muro de apoyos.</span><span data-eu>Klubak, eskolak, guraso-elkarteak, dendak eta markak: bete inprimakia zure erakundearen <strong>izenarekin</strong>, harremanetarako <strong>emailarekin</strong>, zure <strong>iruzkinekin</strong> eta <strong>igo zure logoa</strong> (PNG edo SVG). Markatu baimen-laukia eta gure taldeak berrikusi eta babesen horma honetan argitaratuko du.</span></p>
     </div>
-    <p class="form-note" style="margin-top:14px"><span data-es>Los logos se publican tras una revisión rápida del equipo, para que el muro refleje apoyos reales.</span><span data-eu>Logoak taldearen berrikuspen azkar baten ondoren argitaratzen dira, hormak benetako babesak islatu ditzan.</span></p>
+    <div class="entidad-embed">
+      <!-- Formulario de Tally. PENDIENTE: sustituir __URL_FORM_TALLY__ por la URL real del formulario (p. ej. https://tally.so/r/XXXXXX) una vez creado en la cuenta lezkairubikecenter@gmail.com. No publicar en producción hasta reemplazarla. -->
+      <iframe data-tally-src="__URL_FORM_TALLY__?transparentBackground=1&amp;alignLeft=1" loading="lazy" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" title="Formulario para sumar tu entidad al proyecto Lezkairu Bike Center"></iframe>
+    </div>
+    <p class="logo-cta-alt" style="text-align:center;margin-top:14px"><span data-es>¿Prefieres hacerlo por email? Escríbenos a </span><span data-eu>Nahiago duzu emailez? Idatzi hona: </span><a href="mailto:lezkairubikecenter@gmail.com?subject=Apoyo%20Lezkairu%20Bike%20Center%20-%20nuestro%20logo&amp;body=Hola%2C%0A%0ANuestra%20entidad%20quiere%20apoyar%20el%20proyecto.%20Adjuntamos%20el%20logo%20(PNG%20o%20SVG)%20y%20el%20nombre%20tal%20y%20como%20queremos%20que%20aparezca.%0A%0AEntidad%3A%20%0AEmail%20de%20contacto%3A%20%0AWeb%2FInstagram%3A%20%0A%0AGracias.">lezkairubikecenter@gmail.com</a></p>
+    <p class="form-note" style="margin-top:10px"><span data-es>Tu logo y tus datos nos llegan directamente al correo del proyecto; los publicamos tras una revisión rápida del equipo y con tu autorización, para que el muro refleje apoyos reales.</span><span data-eu>Zure logoa eta datuak zuzenean jasotzen ditugu proiektuaren postan; taldearen berrikuspen azkar baten ondoren eta zure baimenarekin argitaratzen ditugu, hormak benetako babesak islatu ditzan.</span></p>
   </div>
 </section>
 
@@ -1110,19 +1116,6 @@
     var sec=document.getElementById('tecnica');
     if(sec&&'IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)closeAll(null);});},{threshold:0}).observe(sec);
-    }
-  })();
-
-  var ENTIDAD_FORM_URL='';
-  (function(){
-    var btn=document.getElementById('entidadFormBtn');
-    if(btn&&ENTIDAD_FORM_URL){
-      btn.href=ENTIDAD_FORM_URL;
-      btn.target='_blank';
-      btn.rel='noopener';
-      Array.prototype.forEach.call(btn.querySelectorAll('.entidad-btn-label'),function(l){
-        l.textContent=(l.getAttribute('data-eu')!==null)?'Batu zure erakundea':'Suma tu entidad';
-      });
     }
   })();
 
@@ -1394,6 +1387,9 @@
   caps.forEach(function(c){io.observe(c);});
 })();
 </script>
+
+<!-- Script de incrustado de Tally: renderiza el formulario de la sección Entidades -->
+<script async src="https://tally.so/widgets/embed.js"></script>
 
 </body>
 </html>
