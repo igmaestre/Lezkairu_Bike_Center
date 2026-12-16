@@ -362,6 +362,7 @@
 
   /* ¿Quiénes somos? */
   #quienes{min-height:auto;padding:clamp(90px,14vh,150px) 0 clamp(70px,10vh,110px);scroll-margin-top:var(--navh)}
+  #quienes h2.eyebrow{display:block;margin:0;font-family:inherit;line-height:1.3}
   #quienes .quienes-quote{margin:1.6rem 0 0;max-width:52ch;position:relative;padding-left:28px}
   #quienes .quienes-quote p{font-family:var(--font-display);font-weight:600;color:var(--forest-dark);
     font-size:clamp(1.2rem,1.05rem + .9vw,1.7rem);line-height:1.4;letter-spacing:.004em;margin:0;text-wrap:pretty}
@@ -577,7 +578,7 @@
 <section id="quienes" class="cap">
   <div class="cap-glow g1"></div><div class="cap-glow g2"></div>
   <div class="wrap">
-    <span class="eyebrow rev"><span data-es>¿Quiénes somos?</span><span data-eu>Nortzuk gara?</span></span>
+    <h2 class="eyebrow rev"><span data-es>¿Quiénes somos?</span><span data-eu>Nortzuk gara?</span></h2>
     <blockquote class="quienes-quote rev d1">
       <p class="block" data-es>«Somos un grupo de personas enamoradas del ciclismo y apasionadas del MTB y del enduro. Entusiastas de los senderos, de las piedras y las raíces y, sí, también del barro, del polvo, del calor y del frío. Un grupo de personas que vemos y entendemos Navarra como un paraíso para la práctica del ciclismo en general y del MTB en particular, sin duda un referente. A nivel profesional, contamos con experiencia en gestión de proyectos, desarrollo de eventos deportivos y diseño y construcción de single tracks. Nos encanta la naturaleza y nos gusta disfrutarla dando pedales, cuesta arriba y cuesta abajo. En resumen, un equipo de personas que pone <strong>esfuerzo, compromiso y pasión</strong> en los pedales y en su vida.»</p>
       <p class="block" data-eu>«Txirrindularitzaz maiteminduta eta MTBz nahiz enduroaz liluratuta gauden pertsona talde bat gara. Bidexken, harrien eta sustraien zaleak, eta bai, baita lokatzaren, hautsaren, beroaren eta hotzaren zaleak ere. Nafarroa, oro har txirrindularitza eta bereziki MTB praktikatzeko paradisutzat ikusten eta ulertzen dugun pertsona talde bat, zalantzarik gabe erreferentea. Lanbide aldetik, proiektuen kudeaketan, kirol-ekitaldien garapenean eta single track-en diseinuan eta eraikuntzan esperientzia dugu. Natura maite dugu eta pedalei eraginez gozatzea gustatzen zaigu, gora nahiz behera. Laburbilduz, pedaletan eta bizitzan <strong>ahalegina, konpromisoa eta pasioa</strong> jartzen dituen pertsona talde bat.»</p>
@@ -1423,7 +1424,7 @@
 <script>
 /* Revelado de cada capítulo de "El proyecto" al entrar en pantalla */
 (function(){
-  var caps=document.querySelectorAll('#proyecto, #tecnica, #trazado, #jumps, #video');
+  var caps=document.querySelectorAll('#quienes, #proyecto, #tecnica, #trazado, #jumps, #video');
   if(!caps.length)return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(reduce||!('IntersectionObserver' in window)){caps.forEach(function(c){c.classList.add('seen');});return;}
