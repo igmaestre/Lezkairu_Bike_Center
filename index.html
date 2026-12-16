@@ -1403,15 +1403,16 @@
 <script>
 (function(){
   window.addEventListener('message',function(e){
-    try{
-      if(typeof e.data!=='string'||e.data.indexOf('Tally.FormSubmitted')===-1)return;
-      if(e.origin&&e.origin.indexOf('tally.so')===-1)return;
-    }catch(_){return;}
+    if(e.origin!=='https://tally.so')return;
+    if(typeof e.data!=='string'||e.data.indexOf('Tally.FormSubmitted')===-1)return;
     var emb=document.getElementById('entidadEmbed'), ok=document.getElementById('entidadOk');
     if(!emb||!ok)return;
+    var ifr=emb.querySelector('iframe');
+    if(ifr&&e.source!==ifr.contentWindow)return; /* solo del propio iframe del formulario */
     emb.style.display='none';
     ok.hidden=false;
-    try{ok.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){ }
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    try{ok.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}catch(_){ }
   });
 })();
 </script>
