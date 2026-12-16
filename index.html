@@ -367,6 +367,7 @@
   #quienes .quienes-quote p{font-family:var(--font-display);font-weight:600;color:var(--forest-dark);
     font-size:clamp(1.2rem,1.05rem + .9vw,1.7rem);line-height:1.4;letter-spacing:.004em;margin:0;text-wrap:pretty}
   #quienes .quienes-quote p strong{color:var(--orange-dark);font-weight:800}
+  #quienes .quienes-quote p + p{margin-top:.9em}
   #quienes .quienes-quote::before{content:"";position:absolute;left:0;top:6px;width:5px;height:calc(100% - 12px);
     border-radius:999px;background:linear-gradient(180deg,var(--orange),var(--forest))}
   #quienes .quienes-firma{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:2.2rem;padding-left:28px}
@@ -580,8 +581,18 @@
   <div class="wrap">
     <h2 class="eyebrow rev"><span data-es>¿Quiénes somos?</span><span data-eu>Nortzuk gara?</span></h2>
     <blockquote class="quienes-quote rev d1">
-      <p class="block" data-es>«Somos un grupo de personas enamoradas del ciclismo y apasionadas del MTB y del enduro. Entusiastas de los senderos, de las piedras y las raíces y, sí, también del barro, del polvo, del calor y del frío. Vemos y entendemos Navarra como un paraíso para la práctica del ciclismo en general y del MTB en particular, y sin duda un referente para el enduro. A nivel profesional, contamos con experiencia en gestión de proyectos, organización de eventos deportivos y diseño y construcción de single tracks. Nos encanta la naturaleza y disfrutarla dando pedales, cuesta arriba y cuesta abajo. En definitiva, un equipo que pone <strong>esfuerzo, compromiso y pasión</strong> en todo lo que hace: ingredientes que no aseguran el éxito de este proyecto, pero que garantizan que haremos lo imposible por sacarlo adelante.»</p>
-      <p class="block" data-eu>«Txirrindularitzaz maiteminduta eta MTBz nahiz enduroaz liluratuta gauden pertsona talde bat gara. Bidexken, harrien eta sustraien zaleak, eta bai, baita lokatzaren, hautsaren, beroaren eta hotzaren zaleak ere. Nafarroa, oro har txirrindularitza eta bereziki MTB praktikatzeko paradisutzat ikusten eta ulertzen dugu, eta, zalantzarik gabe, enduroaren erreferentetzat. Lanbide aldetik, proiektuen kudeaketan, kirol-ekitaldien antolaketan eta single track-en diseinuan eta eraikuntzan esperientzia dugu. Natura maite dugu, eta pedalei eraginez gozatzea, gora nahiz behera. Azken batean, egiten duen horretan guztian <strong>ahalegina, konpromisoa eta pasioa</strong> jartzen dituen talde bat: proiektuaren arrakasta bermatzen ez duten osagaiak, baina hura aurrera ateratzeko ezinezkoa egingo dugula bermatzen dutenak.»</p>
+      <div class="block" data-es>
+        <p>«Somos un grupo de personas enamoradas del ciclismo y apasionadas del MTB y del enduro. Entusiastas de los senderos, de las piedras y de las raíces y, sí, también del barro, del polvo, del calor y del frío.</p>
+        <p>Vemos y entendemos Navarra como un paraíso para el ciclista y un referente para la práctica del MTB y el enduro.</p>
+        <p>A nivel profesional, contamos con experiencia en gestión de proyectos complejos, organización de eventos deportivos y diseño y construcción de single tracks. Nos encanta la naturaleza y disfrutarla dando pedales, cuesta arriba y cuesta abajo.</p>
+        <p>En definitiva, somos un equipo que pone <strong>esfuerzo, compromiso y pasión</strong> en todo lo que hace: ingredientes que no aseguran el éxito de este proyecto, pero que sí garantizan que haremos lo imposible para que sea una realidad.»</p>
+      </div>
+      <div class="block" data-eu>
+        <p>«Txirrindularitzaz maiteminduta eta MTBz nahiz enduroaz liluratuta gauden pertsona talde bat gara. Bidexken, harrien eta sustraien zaleak, eta bai, baita lokatzaren, hautsaren, beroaren eta hotzaren zaleak ere.</p>
+        <p>Nafarroa txirrindulariarentzat paradisutzat eta MTB nahiz enduroa praktikatzeko erreferentetzat ikusten eta ulertzen dugu.</p>
+        <p>Lanbide aldetik, proiektu konplexuen kudeaketan, kirol-ekitaldien antolaketan eta single track-en diseinuan eta eraikuntzan esperientzia dugu. Natura maite dugu, eta pedalei eraginez gozatzea, gora nahiz behera.</p>
+        <p>Azken batean, egiten duen horretan guztian <strong>ahalegina, konpromisoa eta pasioa</strong> jartzen dituen talde bat gara: proiektuaren arrakasta bermatzen ez duten osagaiak, baina errealitate bihur dadin ezinezkoa egingo dugula bermatzen dutenak.»</p>
+      </div>
     </blockquote>
     <div class="quienes-firma rev d2">
       <span class="quienes-nombre">Iván García Maestre</span>
