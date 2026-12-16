@@ -219,11 +219,21 @@
   .lvl .card{display:flex;flex-direction:column}
   .lvl .tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--orange)}
   .lvl .price{font-weight:800;color:var(--forest-dark);margin-top:4px}
-  .logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
-  .logos .slot{flex:0 1 200px;min-height:108px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:.8rem;background:#fff}
-  .logos .slot.is-logo{border:1px solid var(--line);border-style:solid;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  .logos .slot.is-logo img{max-height:66px;max-width:100%;width:auto;height:auto;display:block;object-fit:contain}
-  @media(max-width:480px){.logos .slot.is-logo img{max-height:58px}}
+  /* Muro de entidades: vitrina de apoyos */
+  .apoyos{margin-top:26px;background:linear-gradient(170deg,#ffffff,#eef4ef);border:1px solid var(--line);border-radius:26px;padding:34px 30px 30px;box-shadow:0 10px 30px rgba(28,36,32,.06)}
+  .apoyos-eyebrow{display:flex;align-items:baseline;gap:10px;margin-bottom:24px}
+  .apoyos-eyebrow .ttl{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:1rem;color:var(--orange)}
+  .apoyos-eyebrow .count{margin-left:auto;font-family:var(--font-body);font-size:.88rem;color:var(--muted)}
+  .vitrina{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;align-items:start}
+  .vit-item{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .vit-logo{height:124px;width:100%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(28,36,32,.06);transition:transform .2s ease-out,box-shadow .2s ease-out}
+  .vit-item:hover .vit-logo{transform:translateY(-4px);box-shadow:0 14px 28px rgba(28,36,32,.12)}
+  .vit-logo img{max-height:108px;max-width:95%;width:auto;height:auto;object-fit:contain}
+  .vit-name{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-weight:600;font-size:1.04rem;color:var(--forest);text-align:center;line-height:1.14}
+  .apoyos-invite{margin:26px auto 0;max-width:60ch;text-align:center;font-family:var(--font-body);font-size:.98rem;color:var(--muted)}
+  .apoyos-invite b{color:var(--forest)}
+  @media(max-width:480px){.apoyos{padding:24px 18px 22px;border-radius:22px}.vitrina{gap:20px}.vit-item{flex:1 1 100%}.vit-logo{height:108px}.vit-logo img{max-height:92px}}
+  @media(prefers-reduced-motion:reduce){.vit-logo{transition:none}.vit-item:hover .vit-logo{transform:none}}
   .logo-cta{margin-top:26px;background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
   .logo-cta h3{font-size:1.25rem;margin-bottom:6px}
   .logo-cta p{color:var(--muted);font-size:.95rem;max-width:52ch}
@@ -865,14 +875,15 @@
       <h2><span data-es>Cada apoyo abre camino</span><span data-eu>Babes bakoitzak bidea irekitzen du</span></h2>
       <p class="lead"><span data-es>Clubes, escuelas, APYMAs, comercios y marcas que se suman a un movimiento que crece. Cuantos más seamos, más fuerza tiene el proyecto ante el Ayuntamiento.</span><span data-eu>Klubak, eskolak, guraso-elkarteak, dendak eta markak, hazten ari den mugimendu batera batzen direnak. Zenbat eta gehiago izan, orduan eta indar handiagoa proiektuak Udalaren aurrean.</span></p>
     </div>
-    <div class="logos">
-      <div class="slot is-logo"><img src="entidades/cycla.png" alt="Cycla" loading="lazy" width="220" height="81"></div>
-      <div class="slot is-logo is-badge"><img src="entidades/izozmendi.png" alt="Izozmendi Club Ciclista" loading="lazy" width="110" height="112"></div>
-      <div class="slot"><span data-es>Tu club aquí</span><span data-eu>Zure kluba hemen</span></div>
-      <div class="slot"><span data-es>Tu escuela aquí</span><span data-eu>Zure eskola hemen</span></div>
-      <div class="slot">APYMA</div>
-      <div class="slot"><span data-es>Tu comercio aquí</span><span data-eu>Zure denda hemen</span></div>
-      <div class="slot">+</div>
+    <div class="apoyos">
+      <div class="apoyos-eyebrow"><span class="ttl" data-es>Ya nos apoyan</span><span class="ttl" data-eu>Dagoeneko babesten gaituzte</span><span class="count" data-es>y sumando…</span><span class="count" data-eu>eta gehitzen…</span></div>
+      <div class="vitrina">
+        <div class="vit-item"><div class="vit-logo"><img src="entidades/cycla.png" alt="Cycla" loading="lazy" width="220" height="81"></div><span class="vit-name">Cycla</span></div>
+        <div class="vit-item"><div class="vit-logo"><img src="entidades/izozmendi.png" alt="Izozmendi Club Ciclista" loading="lazy" width="110" height="112"></div><span class="vit-name">Izozmendi · Club Ciclista</span></div>
+        <div class="vit-item"><div class="vit-logo"><img src="entidades/navarplan.png" alt="Navarplan Viajes" loading="lazy" width="200" height="74"></div><span class="vit-name">Navarplan Viajes</span></div>
+        <div class="vit-item"><div class="vit-logo"><img src="entidades/cintruenigo.png" alt="Cintruénigo Viajes" loading="lazy" width="200" height="70"></div><span class="vit-name">Cintruénigo Viajes</span></div>
+      </div>
+      <p class="apoyos-invite"><span data-es>¿Tu club, escuela, APYMA o comercio? <b>Suma tu logo</b> con el formulario de abajo.</span><span data-eu>Zure kluba, eskola, guraso-elkartea edo denda? <b>Gehitu zure logoa</b> beheko inprimakiarekin.</span></p>
     </div>
     <div class="entidad-cta">
       <h3><span data-es>¿Quieres apoyar la iniciativa? Envíanos tu logo</span><span data-eu>Ekimena babestu nahi duzu? Bidali zure logoa</span></h3>
@@ -1203,7 +1214,7 @@
 
   // Scroll reveal (subtle, respects reduced motion)
   (function(){
-    var els=document.querySelectorAll('.sectionhead,.card,.firma,.map-box,.ig,table.data,.logos,.lvl');
+    var els=document.querySelectorAll('.sectionhead,.card,.firma,.map-box,.ig,table.data,.logos,.apoyos,.lvl');
     if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
     els.forEach(function(el){el.classList.add('reveal');});
     var io=new IntersectionObserver(function(entries){
